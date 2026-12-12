@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f8f6ef">
-  <title>鹈鹕骑行 · 海风放映室</title>
+  <meta name="description" content="Pelican on Wheels · 鹈鹕骑行 — a 12-second illustrated coastal ride in sunshine or moonlight. GPT-6.3 Astra edition.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23254b41'/%3E%3Ccircle cx='26' cy='13' r='5' fill='%23ed9261'/%3E%3Cpath d='M7 23c5-1 7-6 12-6s8 5 14 4M7 28c5 0 8-5 13-5s8 4 13 3M10 32c4-1 7-3 11-3s6 2 9 1' fill='none' stroke='%23f6ebcb' stroke-width='2'/%3E%3C/svg%3E">
+  <title>Pelican on Wheels · Sea Breeze Cinema</title>
   <style>
     :root {
       color-scheme: light;
@@ -82,11 +84,6 @@
         to { opacity: 1; }
       }
     }
-    body:fullscreen { overflow: auto; }
-    body:fullscreen .sheet { width: min(94vw, calc((100vh - 196px) * 2.26)); min-width: min(92vw, 600px); }
-    body:fullscreen .masthead { min-height: 52px; }
-    body:fullscreen .title-row { margin: 12px 0; }
-    body:fullscreen h1 { font-size: 32px; }
     @media (max-width: 820px) {
       .sheet { width: 92vw; }
       .masthead { min-height: 65px; }
@@ -115,6 +112,156 @@
       .keys { display: none; }
       .time { font-size: 11px; gap: 4px; }
     }
+    /* The player and the drawing share the light of the selected scene. */
+    :root {
+      --line: #c7ccbc; --panel: #fcfaf3; --hover: #e8eee3;
+      --action: #254e43; --action-ink: #fffaec; --accent: #b65332;
+      --track: #d9ddcf; --edge: #889b8c; --lantern: #f9d68c;
+    }
+    :root.night {
+      color-scheme: dark;
+      --paper: #101e28; --ink: #f6edda; --muted: #b8cbc6; --coral: #ffb383;
+      --panel: #172c36; --line: #344c54; --hover: #29454c; --edge: #425d62;
+      --action: #f3c897; --action-ink: #152b34; --accent: #f6b385; --track: #48636a;
+    }
+    .tools { display: flex; align-items: center; gap: 16px; }
+    .tools button { min-width: 44px; min-height: 44px; padding: 0 4px; }
+    .tools .choice { font-weight: 500; gap: 7px; font-size: 14px; }
+    #night .sun, .night #night .moon { display: none; }
+    .night #night .sun { display: block; }
+    .night .brand rect { fill: #2a5257; }
+    .night .brand circle { fill: #ffe1a1; }
+    .status .lamp { box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 9%, transparent); }
+    .night .lamp { background: #a5d4af; }
+    .night .status[data-state="paused"] .lamp { background: var(--coral); }
+    .player { border-color: var(--edge); background: var(--panel); }
+    .stage { background: var(--panel); }
+    .controls, .speed-trigger, .separator, kbd, .speed-menu { border-color: var(--line); }
+    .separator { background: var(--line); }
+    .playback { background: var(--action); color: var(--action-ink); justify-content: center; min-width: 98px; }
+    .playback:hover { background: color-mix(in srgb,var(--action) 90%,var(--action-ink)); }
+    .speed-menu { background: var(--panel); }
+    .speed-trigger:hover, .speed-trigger[aria-expanded="true"], .speed-menu button:is(:hover,:focus-visible) { background: var(--hover); }
+    .speed-menu button[aria-pressed="true"]::after { color: var(--coral); }
+    .playback, .plain-button, .speed-trigger, .speed-menu button, .portfolio-return, #seek { min-height: 44px; }
+    .plain-button { width: 44px; }
+    .portfolio-return { display: inline-flex; align-items: center; text-decoration-thickness: 1px; }
+    .keys { gap: 6px; }
+    .below { margin-top: 9px; font-size: 13px; }
+    #seek { touch-action: pan-y; }
+    #seek::-webkit-slider-runnable-track { background: linear-gradient(to right,var(--accent) var(--progress),var(--track) 0); }
+    #seek::-webkit-slider-thumb { background: var(--accent); border-color: var(--panel); box-shadow: 0 0 0 1px var(--accent); }
+    #seek::-moz-range-track { background: var(--track); }
+    #seek::-moz-range-progress, #seek::-moz-range-thumb { background: var(--accent); }
+    :is(button,input,a):focus-visible { outline-color: var(--coral); }
+    html[lang="en"] h1 { font-family: "Iowan Old Style", Georgia, serif; letter-spacing: -.035em; font-weight: 500; }
+    html[lang="en"] .english { display: none; }
+    html[lang="en"] .brand { letter-spacing: 0; }
+    .day-only, .night .night-only { opacity: 1; }
+    .night .day-only, .night-only { opacity: 0; }
+    #coast-gull { stroke: #456c66; }
+    .night #coast-gull { stroke: #f8cf9c; }
+    .night #coast-clouds { fill: #b5a2a2; opacity: .28; }
+    .night #coast-wavelets { opacity: .43; }
+    .night #coast-road { opacity: .28; }
+    .night #coast-station [fill="#617e75"], .night #coast-station [fill="#728978"] { fill: var(--lantern); }
+    .night #coast-station [fill="#fff1cc"] { fill: #c1c3b7; }
+    .night #coast-station [fill="#eee3ba"] { fill: #9faeaa; }
+    .night #r-tire circle:first-child, .night #r-cycle [stroke="#203e3a"] { stroke: #0f202b; }
+    .night #r-cycle [stroke="#277d70"] { stroke: #6ab7a9; }
+    .night #r-spoke-pair { stroke: #9bbaa9; }
+    .night #r-bird [fill="#f9efcf"] { fill: #f4ebd6; }
+    .night #r-bird [fill="#f4e7c3"] { fill: #e0daca; }
+    .night #r-bird [fill="#d8d6b7"] { fill: #a8b9b4; }
+    .night #scene > rect:last-child { opacity: .33; }
+    #scene { touch-action: manipulation; }
+    @media (prefers-reduced-motion: no-preference) {
+      body,.player,.playback,.controls,.speed-trigger,.brand rect,.brand circle { transition: background-color .45s,color .35s,border-color .4s,fill .45s; }
+      .day-only,.night-only,#coast-clouds,#coast-wavelets,#coast-road,#scene > rect:last-child { transition: opacity .55s ease; }
+      #scene .tint, #coast-gull, #r-bird path, #coast-clouds, #coast-station path { transition: fill .5s,stroke .5s,opacity .5s; }
+      #scene stop { transition: stop-color .5s; }
+    }
+    @media (max-width: 820px) {
+      .keys { display: none; }
+      #headland { transform: translateX(-55px); }
+      #near-boat { transform: translateX(38px); }
+      .tools { gap: 11px; }
+    }
+    @media (max-width: 570px) {
+      .stage { aspect-ratio: 1.24; }
+      #headland { transform: translateX(-173px); }
+      #near-boat { transform: translateX(104px); }
+      #sky-disc { transform: translate(139px,-13px) scale(.8); }
+      #sea-glint { transform: translateX(-35px); }
+      #coast-gulls { transform: translateX(-85px); }
+      #cloud-bank { transform: translateX(83px); }
+      #coast-clouds path:nth-child(3) { transform: translateX(-105px); }
+      .tools { gap: 6px; }
+      .tools button { min-width: 44px; justify-content: center; }
+      .tools .ico { width: 20px; height: 20px; }
+      .tools .choice { gap: 0; }
+      .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .below { column-gap: 6px; row-gap: 0; font-size: 12px; }
+      .title-row { gap: 6px; align-items: center; }
+      html[lang="en"] h1 { font-size: clamp(25px,7.35vw,38px); }
+      .plain-button { width: 44px; }
+      .playback { min-width: 90px; }
+      .time { font-size: 12px; }
+    }
+    @media (max-width: 365px) {
+      .tools { gap: 0; }
+      .brand { font-size: 14px; gap: 6px; }
+      .format .ico { display: none; }
+    }
+    @media (max-height: 840px) and (min-width: 821px) {
+      .sheet { width: min(1168px,92vw,max(820px,calc((100svh - 274px)*2.264))); }
+      .masthead { min-height: 64px; }
+      .title-row { margin: 18px 0 16px; }
+      h1 { font-size: clamp(38px,3.7vw,52px); }
+      .controls { min-height: 68px; padding-block: 11px; }
+    }
+    /* Keep the control strip reachable in short landscape full-screen windows. */
+    body::backdrop { background: var(--paper); }
+    body:fullscreen, body.theater { background-color: var(--paper) !important; display: grid; place-items: center; overflow: auto; }
+    body.theater { position: fixed; inset: 0; z-index: 1; }
+    body:is(:fullscreen,.theater) .sheet { width: min(96vw,calc((100dvh - 142px)*2.264)); min-width: 0; padding: 0; }
+    body:is(:fullscreen,.theater) .title-row, body:is(:fullscreen,.theater) .below { display: none; }
+    body:is(:fullscreen,.theater) .masthead { min-height: 50px; border: none; }
+    body:is(:fullscreen,.theater) .controls { min-height: 56px; padding: 5px 12px; gap: 8px; }
+    @media (orientation: portrait) {
+      body:is(:fullscreen,.theater) .sheet { width: 96vw; }
+      body:is(:fullscreen,.theater) .stage { aspect-ratio: 1.24; }
+      body:is(:fullscreen,.theater) #coast-clouds path:nth-child(3) { transform: translateX(-105px); }
+      body:is(:fullscreen,.theater) #headland { transform: translateX(-173px); }
+      body:is(:fullscreen,.theater) #near-boat { transform: translateX(104px); }
+      body:is(:fullscreen,.theater) #sky-disc { transform: translate(139px,-13px) scale(.8); }
+    }
+    @media (orientation: landscape) {
+      body:is(:fullscreen,.theater) .stage { aspect-ratio: 1200 / 530; }
+      body:is(:fullscreen,.theater) #coast-clouds path:nth-child(3) { transform:none; }
+      body:is(:fullscreen,.theater) .controls { display:flex; }
+      body:is(:fullscreen,.theater) :is(#headland,#near-boat,#sky-disc,#cloud-bank,#coast-gulls,#sea-glint) { transform: none; }
+    }
+    .night .tint[fill="#d3d4b3"] { fill: #716980; }
+    .night .tint[fill="#b4c3a9"] { fill: #505774; }
+    .night .tint[fill="#94af9a"] { fill: #43506a; }
+    .night .tint[fill="#b19f79"] { fill: #304353; }
+    .night .tint[fill="#c5b18a"] { fill: #445566; }
+    .night .tint[fill="#8b997c"] { fill: #243d46; }
+    .night .tint[fill="#a3ac88"] { fill: #3f5a58; }
+    .night .tint[fill="#7b9789"] { fill: #203748; }
+    .night .tint[fill="#b8c9ac"] { fill: #558282; }
+    .night .tint[fill="#ddcba4"] { fill: #435f67; }
+    .night .tint[fill="#e6d5af"] { fill: #446069; }
+    .night #coast-sky stop:nth-child(1) { stop-color: #172943; }
+    .night #coast-sky stop:nth-child(2) { stop-color: #404f73; }
+    .night #coast-sky stop:nth-child(3) { stop-color: #c58071; }
+    .night #coast-water stop:nth-child(1) { stop-color: #356679; }
+    .night #coast-water stop:nth-child(2) { stop-color: #255065; }
+    .night #coast-water stop:nth-child(3) { stop-color: #417378; }
+    .night #dunes { color: #1d3841; }
+    .night #coast-view > path[stroke] { opacity: .34; }
+    .night #coast-station { opacity: .95; }
   </style>
 </head>
 <body>
@@ -126,32 +273,48 @@
           <circle cx="26" cy="13" r="5" fill="#ed9261"/>
           <path d="M7 23c5-1 7-6 12-6s8 5 14 4M7 28c5 0 8-5 13-5s8 4 13 3M10 32c4-1 7-3 11-3s6 2 9 1" fill="none" stroke="#f6ebcb" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span>海风放映室</span>
+        <span>Sea Breeze Cinema</span>
       </div>
-      <button class="screen-button" id="screen" type="button">
-        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path id="screen-path" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
-        <span id="screen-text">全屏观看</span>
+      <div class="tools">
+      <button type="button" class="screen-button choice" id="language" lang="zh-CN">中文</button>
+      <button class="screen-button choice" id="night" type="button" aria-pressed="false">
+        <svg class="ico moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11.1 11.1Z"/><path d="M17 3v6m-3-3h6"/></svg>
+        <svg class="ico sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        <span class="tool-label" id="night-text">Night ride</span>
       </button>
+      <button class="screen-button choice" id="screen" type="button">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path id="screen-path" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+        <span id="screen-text" class="tool-label">Full screen</span>
+      </button>
+      </div>
     </header>
     <main>
       <div class="title-row">
-        <div class="heading"><h1>鹈鹕骑行</h1><span class="english" lang="en">Pelican on Wheels</span></div>
-        <div class="status" id="status"><span class="lamp" aria-hidden="true"></span><span id="status-text" role="status">正在播放</span></div>
+        <div class="heading"><h1>Pelican on Wheels</h1><span class="english" lang="en">Pelican on Wheels</span></div>
+        <div class="status" id="status"><span class="lamp" aria-hidden="true"></span><span id="status-text" role="status">Playing</span></div>
       </div>
-      <section class="player" aria-label="鹈鹕骑行播放器">
+      <section class="player" aria-label="Pelican on Wheels player">
         <div class="stage">
           <svg id="scene" viewBox="0 0 1200 530" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="art-title art-desc">
-            <title id="art-title">骑着自行车的鹈鹕</title>
-            <desc id="art-desc">一只白色鹈鹕用两只脚蹼交替踩着踏板，骑车经过海湾和灯塔。</desc>
+            <title id="art-title">Pelican on Wheels</title>
+            <desc id="art-desc">A white pelican pedals past a sailboat and a lighthouse on a coastal path.</desc>
             <defs>
-  <linearGradient id="coast-sky" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-    <stop offset="0" stop-color="#f9ebcc"/>
-    <stop offset="1" stop-color="#f8eacd"/>
+  <linearGradient id="coast-sky" x2="0" y2="1">
+    <stop stop-color="#f6dab0"/><stop offset=".61" stop-color="#fff0ce"/><stop offset="1" stop-color="#f9c08c"/>
   </linearGradient>
-  <linearGradient id="coast-water" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
-    <stop stop-color="#a2c5b9"/>
-    <stop offset="1" stop-color="#78ab9e"/>
+  <linearGradient id="coast-water" x2="0" y2="1">
+    <stop stop-color="#92c3b9"/><stop offset=".54" stop-color="#69a99f"/><stop offset="1" stop-color="#b8c69f"/>
   </linearGradient>
+  <linearGradient id="coast-beam">
+    <stop stop-color="#ffcf7d" stop-opacity="0"/><stop offset=".72" stop-color="#ffde94" stop-opacity=".24"/><stop offset="1" stop-color="#fff1af" stop-opacity=".8"/>
+  </linearGradient>
+  <linearGradient id="lamp-beam" x2=".9" y2=".3">
+    <stop stop-color="#fff5ba" stop-opacity=".7"/><stop offset="1" stop-color="#ffdc9b" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="bloom">
+    <stop stop-color="#ffe89e" stop-opacity=".96"/><stop offset=".28" stop-color="#ffdc8f" stop-opacity=".5"/><stop offset="1" stop-color="#feca73" stop-opacity="0"/>
+  </radialGradient>
+  <path id="star" d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z"/>
   <path id="coast-gull" d="M-13 2q7-5 13 1 6-7 14-5" fill="none" stroke="#56746b" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
   <g id="coast-oats">
     <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -174,13 +337,34 @@
 </defs>
 <g id="coast-view">
   <rect width="1200" height="337" fill="url(#coast-sky)"/>
-  <circle cx="890" cy="108" r="47" fill="#dd784e"/>
+  <g class="night-only">
+    <g id="starlight" fill="#ffe8b4">
+      <use href="#star" transform="translate(103 100)"/><use href="#star" transform="translate(323 138) scale(.7)"/>
+      <use href="#star" transform="translate(516 54) scale(.8)"/><use href="#star" transform="translate(740 90) scale(.62)"/>
+      <use href="#star" transform="translate(1048 85) scale(.8)"/><use href="#star" transform="translate(1131 148) scale(.6)"/>
+      <use href="#star" transform="translate(410 92) scale(.5)"/><use href="#star" transform="translate(270 189) scale(.55)"/>
+    </g>
+    <path d="M28 78h.2 M58 175h.4 M71 39h.6 M132 152h.7 M179 96h.5 M208 44h.9 M294 61h.2 M373 82h.6 M39 129h.5 M191 155h.3 M299 180h.6 M370 38h.3 M388 125h.7 M420 49h.2 M475 80h.1 M489 34h.7 M535 105h.2 M578 26h.4 M625 32h.2 M681 74h.3 M704 27h.5 M748 42h.3 M782 83h.6 M830 50h.6 M904 39h.3 M939 159h.4 M980 42h.5 M998 96h.1 M1093 125h.5 M1118 42h.2 M1173 88h.3 M1138 60h.3 M1166 185h.1" stroke="#faf3ca" stroke-width="2.5" opacity=".8" stroke-linecap="round"/>
+  </g>
+  <g id="sky-disc">
+  <g class="day-only">
+  <circle cx="890" cy="108" r="104" fill="url(#bloom)"/>
+  <circle cx="890" cy="108" r="47" fill="#e37243"/>
   <path fill="#f9ebcd" opacity=".58" d="M849 129q22 .8 39 0-17 2-38 2Zm6 8q12 .9 51-.6-26 2.6-50 2.6Zm15 9q19 .6 46-1.4-15 2.7-43 3Z"/>
+  </g>
+  <g class="night-only">
+    <circle cx="890" cy="108" r="100" fill="url(#bloom)" opacity=".56"/>
+    <path d="M904 65A45 45 0 1 0 933 123A39 39 0 0 1 904 65Z" fill="#fff0be"/>
+    <use href="#star" transform="translate(916 89) scale(.9)" fill="#ffe8b4"/>
+  </g>
+  </g>
+  <g id="cloud-bank">
   <g id="coast-clouds" fill="#fff6dd">
     <path d="M196 104q4-8 16-8 4-10 17-10 7-16 23-16 17-1 27 18 17-5 25 7 12-2 18 5l22 2q-48 3-78 2l-70 0Z"/>
     <path d="M307 108q28-2 47-1 9-4 16-1l15 2Z" opacity=".79"/>
     <path d="M719 71q5-5 14-4 4-8 12-7 8-13 22-10 9 1 14 12 12-3 19 4 12 0 18 4l16 1q-67 2-115 0Z"/>
     <path d="M1061 114q5-4 13-3 7-9 18-6 6-12 18-11 13 0 19 12 12-3 20 4l20 2q-45 4-108 2Z" opacity=".78"/>
+  </g>
   </g>
   <g id="coast-gulls" opacity=".91">
     <use href="#coast-gull" transform="translate(453 129) rotate(7) scale(.68)"/>
@@ -190,13 +374,23 @@
   </g>
 
   <!-- The distant headlands dissolve into the light at the sea horizon. -->
-  <path fill="#d3d4b3" d="M0 292q34-8 58-13 26-2 48 3 19-1 37 4 19 6 38 6 29-4 53 4l67 9 36 6H0Zm754 16q43-7 73-12 19-5 37-3 32-17 52-17 17-6 31-4 26 7 50 3 29-7 69-10 50-9 94-8l40 1v55Z"/>
-  <path fill="#b4c3a9" d="M0 291q34-7 57-8 31 0 59 8 24 3 41 10 18 3 29 8H0Zm819 18q37-9 64-11 31-10 48-12 30-1 64-12 32-6 63-10 51-13 91-14l51-4v66Z"/>
-  <path fill="#94af9a" d="M0 303q19-6 38-7 23 0 49 4l48 11H0Zm902 5q76-15 115-22l127-28 56-3v58Z"/>
+  <path class="tint" fill="#d3d4b3" d="M0 292q34-8 58-13 26-2 48 3 19-1 37 4 19 6 38 6 29-4 53 4l67 9 36 6H0Zm754 16q43-7 73-12 19-5 37-3 32-17 52-17 17-6 31-4 26 7 50 3 29-7 69-10 50-9 94-8l40 1v55Z"/>
+  <path class="tint" fill="#b4c3a9" d="M0 291q34-7 57-8 31 0 59 8 24 3 41 10 18 3 29 8H0Zm819 18q37-9 64-11 31-10 48-12 30-1 64-12 32-6 63-10 51-13 91-14l51-4v66Z"/>
+  <path class="tint" fill="#94af9a" d="M0 303q19-6 38-7 23 0 49 4l48 11H0Zm902 5q76-15 115-22l127-28 56-3v58Z"/>
   <path fill="url(#coast-water)" d="M0 306h1200v126H0z"/>
   <path d="M0 306q182 2 321 0t263 0 279 0" fill="none" stroke="#f4edcf" stroke-width="1.6" opacity=".82"/>
 
+  <g id="sea-glint" fill="none" stroke="#ffe5a7" stroke-linecap="round">
+    <path id="glints" d="M841 321h53m-37 6h25m-34 4h14m5 0h50m-72 12h71m-35 6h28m-10 26h37m-118-18h33m17 5h26m-5 9h44" stroke-width="2"/>
+    <path id="ripples" d="M858 318h32m-12 5h31m-97 17h36m15-3h52m-45 11h9m1 8h19m-89 17h46m-58 8h8m17 0h62m31-11h41m-96 11h14" stroke-width="3"/>
+  </g>
+  <g id="headland">
   <!-- Lighthouse, lantern room and keeper's cottage stand in a single plane. -->
+  <g class="night-only">
+    <g transform="translate(1040.5 187.4)">
+      <path id="sweep" fill="url(#coast-beam)" d="M-365-55L0-2V2L-365 42Z"/>
+    </g>
+  </g>
   <g id="coast-station">
     <path d="M1031 239l4-46h11l4 46Z" fill="#fff1cc" stroke="#657e6d" stroke-width="1.5" stroke-linejoin="round"/>
     <path d="M1033.7 207h13.3l.9 10.4h-15.2Z" fill="#ce734d"/>
@@ -214,17 +408,22 @@
     <path d="M1082.7 225.2h3.6v6.7h-3.6zm16.5-1.8h3.2v3.4h-3.2z" fill="#728978"/>
   </g>
 
+  <g class="night-only">
+    <circle cx="1040.5" cy="187.4" r="28" id="lantern" fill="url(#bloom)"/>
+    <circle cx="1040.5" cy="187.4" r="3.7" fill="#fff5c7"/>
+  </g>
   <!-- The eroded cliff face has warm strata and cool cracks under its green cap. -->
-  <path fill="#b19f79" d="M849 309l16-5 13-11 27-5 26-13 24-11 26-5 19-11 29-8 42-8 41-6 44 1 44-5v74l-46 2-33 6-39 1-26 5-54-1-53 3-46-2Z"/>
-  <path fill="#c5b18a" d="M865 304l23-11 21-3-14 8 28-6 23-12 33-11-13 10-29 9-9 7-25 11h-35Zm144-53 30-7 17-1-22 10-10 11-24 11 14-14-24 9Z"/>
-  <path fill="#8b997c" d="M847 308l25-10 18-13 24-6 31-16 28-8 21-11 19-4 11-5 31-3 18-3 16-1 30-7 28 1 23-4 30 1v12c-22 4-43 3-62 5l-56 6-47 7-24 4-30 13-25 4-24 9-29 14-18 3-13 9Z"/>
-  <path fill="#a3ac88" d="M890 286l23-9 32-16 30-8 22-11 26-8 35-5 11-2 18-1 30-5 31 1 21-4 31 1v5l-38 2-45 1-40 7-45 5-26 8-27 12-25 7-30 15Z"/>
+  <path class="tint" fill="#b19f79" d="M849 309l16-5 13-11 27-5 26-13 24-11 26-5 19-11 29-8 42-8 41-6 44 1 44-5v74l-46 2-33 6-39 1-26 5-54-1-53 3-46-2Z"/>
+  <path class="tint" fill="#c5b18a" d="M865 304l23-11 21-3-14 8 28-6 23-12 33-11-13 10-29 9-9 7-25 11h-35Zm144-53 30-7 17-1-22 10-10 11-24 11 14-14-24 9Z"/>
+  <path class="tint" fill="#8b997c" d="M847 308l25-10 18-13 24-6 31-16 28-8 21-11 19-4 11-5 31-3 18-3 16-1 30-7 28 1 23-4 30 1v12c-22 4-43 3-62 5l-56 6-47 7-24 4-30 13-25 4-24 9-29 14-18 3-13 9Z"/>
+  <path class="tint" fill="#a3ac88" d="M890 286l23-9 32-16 30-8 22-11 26-8 35-5 11-2 18-1 30-5 31 1 21-4 31 1v5l-38 2-45 1-40 7-45 5-26 8-27 12-25 7-30 15Z"/>
   <g fill="none" stroke="#798873" stroke-width="1.6" stroke-linecap="round" opacity=".72">
     <path d="M957 281l-11 10-11 4m54-24-10 10-11 4m47-20-10 10-9 4m59-22-12 9-2 5-12 6m-7 10 16-5m47-30-9 11-13 5m37-15-7 8m41-13-8 10-15 6m47-18-4 7-8 4"/>
   </g>
-  <path d="M841 309l56-1 51-5 24 1 32-4 44-2 22-5 57-2 25-4 48-3v10l-56 4-28 4-48 2-26 4-41 1-42 4-55-2-36 1Z" fill="#7b9789"/>
+  <path d="M841 309l56-1 51-5 24 1 32-4 44-2 22-5 57-2 25-4 48-3v10l-56 4-28 4-48 2-26 4-41 1-42 4-55-2-36 1Z" class="tint" fill="#7b9789"/>
   <path d="M844 312l59-1m10 1 34-2m23 3 43-3m21-1 34-2m30-3 13-1m13-1 18-2" stroke="#dce2c8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
+  </g>
   <g id="coast-wavelets" fill="none" stroke-linecap="round">
     <g stroke="#e0e5cd" stroke-width="2" opacity=".9">
       <path d="M-35 334h70m14 0h12m62-13h49m14 0h10m34 25h32m8 0h8m55-18h78m22 0h9m59-12h31m48 31h50m12 0h9m68-24h50m25 0h15m38 24h52m22-13h69m15 0h7m100-8h56m32 21h54m15 0h29"/>
@@ -236,32 +435,18 @@
     </g>
   </g>
   <!-- Shallow water, wet sand and a slim irregular edge of foam. -->
-  <path d="M0 390q118-6 240-4 133 3 245 1 188-3 321 1 119 4 212-1 85-5 182-4v30H0Z" fill="#b8c9ac"/>
-  <path d="M0 397q110-6 233-6 146 3 283 0 154-2 316 2 89 2 193-2 106-4 175-3v142H0Z" fill="#ddcba4"/>
+  <path d="M0 390q118-6 240-4 133 3 245 1 188-3 321 1 119 4 212-1 85-5 182-4v30H0Z" class="tint" fill="#b8c9ac"/>
+  <path d="M0 397q110-6 233-6 146 3 283 0 154-2 316 2 89 2 193-2 106-4 175-3v142H0Z" class="tint" fill="#ddcba4"/>
   <path d="M0 395q120-6 223-6 147 3 288 1 156-3 296 1 138 5 223-1 69-4 170-4" fill="none" stroke="#f5edcf" stroke-width="3"/>
-  <path d="M0 407q148-11 322-9 192 2 368 1 185 5 300 0 119-5 210-6v137H0Z" fill="#e6d5af"/>
+  <path d="M0 407q148-11 322-9 192 2 368 1 185 5 300 0 119-5 210-6v137H0Z" class="tint" fill="#e6d5af"/>
   <path d="M0 408q92-6 163-6m95-4 55 1m553 4 92-2m129-4 73-3" stroke="#c6b893" stroke-width="1.4" opacity=".68" fill="none" stroke-linecap="round"/>
+  <g id="track-pitch">
   <g id="coast-road" opacity=".78">
     <use href="#coast-road-marks" x="-204"/><use href="#coast-road-marks"/><use href="#coast-road-marks" x="204"/><use href="#coast-road-marks" x="408"/><use href="#coast-road-marks" x="612"/><use href="#coast-road-marks" x="816"/><use href="#coast-road-marks" x="1020"/><use href="#coast-road-marks" x="1224"/>
   </g>
-  <!-- Marram grass and sea oats edge the sandy path. -->
-  <path d="M0 486q20 4 33 14 16 13 42 15 25 1 52 10l39 5H0Zm1031 44q68-9 105-28 28-13 64-15v43Z" fill="#c8be92"/>
-  <path d="M0 501q27 12 55 15 22 3 48 14H0Zm1090 29q24-4 56-17 26-11 54-10v27Z" fill="#b1af84"/>
-  <g color="#8b9c7d">
-    <use href="#coast-oats" transform="translate(27 461) rotate(-13) scale(.85)"/>
-    <use href="#coast-grass" transform="translate(83 504) scale(.65)"/>
-    <use href="#coast-grass" transform="translate(1133 504) scale(-.7 .7)"/>
-    <use href="#coast-oats" transform="translate(1181 461) rotate(7) scale(-.83 .83)"/>
-  </g>
-  <g color="#6e8973">
-    <use href="#coast-oats" transform="translate(-4 438) rotate(-7) scale(1.08)"/>
-    <use href="#coast-grass" transform="translate(32 489) rotate(-12) scale(1.15)"/>
-    <use href="#coast-grass" transform="translate(62 507) scale(.71)"/>
-    <use href="#coast-grass" transform="translate(1159 492) scale(-1.05 1.05)"/>
-    <use href="#coast-oats" transform="translate(1195 450) rotate(10) scale(-.95 .95)"/>
   </g>
 </g>
-
+<g id="near-boat">
 <g id="dinghy" stroke-linejoin="round">
   <path fill="#f6e6c3" d="M224 264q-2 29-23 46 15 0 23 3Z"/>
   <path fill="#d1926d" d="M222 283q-4 9-9 16l5 .5q3-4 5-8Z"/>
@@ -272,6 +457,7 @@
   <path fill="#748d7e" d="M197 316q25 5 59 0l-9 8q-19 4-43 0Z"/>
   <path d="M199 317q32 4 54 .1" fill="none" stroke="#eee5c3" stroke-width="1.8"/>
   <path d="M202 326q24 1 42 0m-38 4h15" fill="none" stroke="#d9dfc4" stroke-width="1.5" stroke-linecap="round"/>
+</g>
 </g>
             <g transform="translate(324 37) scale(1.07)">
               <ellipse cx="256" cy="378" rx="164" ry="5.5" fill="#7d7960" opacity=".19"/>
@@ -339,6 +525,19 @@
     <path d="M188.9 213.4 L180.5 194.8" stroke="#203e3a" stroke-width="7.8"/>
     <path d="M188.9 213.4 L180.5 194.8" stroke="#a6b6a4" stroke-width="4"/>
     <path d="M186.2 212.6 L192.4 209.8" stroke="#294741" stroke-width="3.6"/>
+  </g>
+  <!-- Dynamo headlight and rear reflector. -->
+  <path d="M341 211l11-5" fill="none" stroke="#263f38" stroke-width="3.5"/>
+  <path class="night-only" d="M362 200L609 250V358L362 210Z" fill="url(#lamp-beam)" opacity=".65"/>
+  <path d="M363 198Q349 196 348 205Q349 214 363 212Z" fill="#306755" stroke="#203e3a" stroke-width="2.6"/>
+  <ellipse cx="362" cy="205" rx="3.5" ry="7" fill="#f6ce88" stroke="#203e3a" stroke-width="2"/>
+  <path d="M151 198l-6 4v6" fill="none" stroke="#203e3a" stroke-width="3"/>
+  <rect x="140" y="204" width="9" height="8" rx="3" fill="#ca6441" stroke="#203e3a" stroke-width="2"/>
+  <g class="night-only">
+    <circle cx="362" cy="205" r="26" fill="url(#bloom)"/>
+    <ellipse cx="362" cy="205" rx="3.2" ry="6.3" fill="#fffad7"/>
+    <circle cx="144" cy="208" r="8" fill="#ff7145" opacity=".25"/>
+    <circle cx="144" cy="208" r="3" fill="#ff9961"/>
   </g>
   <!-- Leather saddle and handlebar fittings. -->
   <path d="M155 194.4 C163.5 190 171 191.5 178 193.6 C189 196.2 204.6 189.5 212.6 190.8 Q217.5 192.2 213 196.2 Q208 199.8 189.1 203.7 C177.3 206 162.2 204.8 155 200 Q151.2 197.8 155 194.4Z" fill="#835f43" stroke="#203e3a" stroke-width="2.8"/>
@@ -408,6 +607,7 @@
     <path d="M248.4 86.3 L244.9 94.2 M252.7 88.2 L249.9 95.5" stroke="#f7d99d" stroke-width="1.8"/>
     <path d="M234.3 88.5 Q239.7 87.8 241.1 93.6 L236.2 100.3 Q230.3 99.2 230.5 94.5Z" fill="#e28a62" stroke="#33473c" stroke-width="2"/>
 
+    <g id="r-wing">
     <!-- A broad near wing reaches forward to the leather grip. -->
     <path d="M169.4 145.1 C175.8 125.5 190.8 117.6 207.4 122.7 C225.8 128.3 238.3 143.1 255.3 154.7
       C277.9 170.4 307 167.9 327.6 163.9 Q334.7 162.1 341.3 165.1 Q344.3 166.6 342.5 169.2
@@ -424,6 +624,7 @@
     <path d="M214 158.7 Q223.5 160.9 232.1 160.3 M233.7 163.8 Q241.4 166.7 248.6 166.1 M248.9 170.3 Q254.7 172.5 260.8 171.5" fill="none" stroke="#a8ad90" stroke-width="1.6"/>
     <path d="M185.8 139.2 Q189.2 136.1 193.4 136.1 M188.6 145.2 Q193.1 142 196.8 142.9 M193.7 149.1 Q197 148 199 148.6" fill="none" stroke="#c3c3a0" stroke-width="1.6"/>
 
+    </g>
     <!-- Painted throat pouch and long, hooked upper mandible. -->
     <path d="M278 52.4 C279.2 64.6 281.3 81.2 297.5 96.1 C310.3 109.6 326.7 119.5 345.5 120.5
       C372.5 121.6 402.4 106.6 452.8 83.4 L455.7 77.7Z" fill="#eda57b" stroke="#33463a" stroke-width="3.25"/>
@@ -440,37 +641,60 @@
       Q273.3 54.9 269.4 54.8 Q265 53.7 264.5 49.6 Q265.4 44.3 275.2 40.4Z" fill="#edd3a1"/>
     <path d="M280.8 51.8 Q279.4 56.2 279.9 60.5 L284.2 65.6" fill="none" stroke="#41503e" stroke-width="1.9"/>
     <path d="M258.8 35.8 Q264.6 31.2 271.3 33.1" fill="none" stroke="#52624b" stroke-width="2.3"/>
+    <g id="r-eye">
     <ellipse cx="270.3" cy="44.4" rx="6.8" ry="7.1" fill="#edd39a" stroke="#455743" stroke-width="1.55"/>
     <ellipse cx="271.1" cy="44.8" rx="4" ry="4.6" fill="#233e37"/>
     <circle cx="272.7" cy="42.8" r="1.35" fill="#fff5d7"/>
+    </g>
+    <path id="r-lid" d="M264 44Q270 49 277 44" fill="none" stroke="#344b40" stroke-width="2.1" opacity="0"/>
     <path d="M254.6 23.1 Q260.6 19.5 267.2 19.4 M250.3 28.3 Q253.2 26.8 256.6 26.4 M252.6 52.7 Q252 61.1 248.1 68.1" fill="none" stroke="#c4c6a6" stroke-width="1.65"/>
     <path d="M264.4 56.9 Q267.8 59.5 271.6 59.8" fill="none" stroke="#bcbb98" stroke-width="1.5"/>
   </g>
 </g>
 
             </g>
+  <defs>
+    <g id="dune">
+      <path d="M-165 538Q-50 524-9 511Q26 496 69 520L175 539Z" fill="currentColor" opacity=".52"/>
+      <use href="#coast-oats" transform="translate(26 461) rotate(-16) scale(.89)"/>
+      <use href="#coast-oats" transform="translate(-9 467) rotate(-32) scale(.88)"/>
+      <use href="#coast-grass" transform="translate(0 487) rotate(-9) scale(1.45)"/>
+      <use href="#coast-grass" transform="translate(-52 504) scale(1.04)"/>
+      <use href="#coast-grass" transform="translate(60 506) scale(.88)"/>
+    </g>
+    <g id="dune-pair">
+      <use href="#dune" transform="translate(56 0)"/>
+      <use href="#dune" transform="translate(1154 111) scale(-.8 .8)"/>
+      <use href="#dune" transform="translate(1900 8) scale(1.16 1)"/>
+      <use href="#coast-grass" transform="translate(2670 497) scale(1.3)"/>
+      <use href="#coast-grass" transform="translate(964 514) scale(-.72 .72)"/>
+    </g>
+  </defs>
+  <g id="dunes" color="#73866a">
+    <use href="#dune-pair"/><use href="#dune-pair" x="3300"/>
+  </g>
             <defs><pattern id="paper-grain" width="97" height="91" patternUnits="userSpaceOnUse"><path d="M26.3 77.9l0.53 -.11 M58.0 56.9l0.75 -.11 M48.0 79.3l0.45 -.11 M75.6 45.8l0.85 -.11 M34.3 10.5l0.77 -.11 M42.6 75.8l0.44 -.11 M33.4 90.6l0.57 -.11 M19.6 39.4l0.92 -.11 M6.4 50.7l0.75 -.11 M76.4 56.1l0.38 -.11 M13.8 43.8l0.38 -.11 M40.6 21.9l0.73 -.11 M4.1 38.5l0.74 -.11 M52.0 16.8l0.79 -.11 M29.4 24.5l0.87 -.11 M52.7 21.3l0.43 -.11 M19.9 65.6l0.94 -.11 M43.9 33.0l0.65 -.11 M48.3 21.3l0.89 -.11 M85.2 26.0l0.55 -.11 M22.3 51.5l0.67 -.11 M11.9 62.4l0.55 -.11 M56.6 67.1l0.64 -.11 M43.3 41.2l0.44 -.11 M17.6 83.4l0.80 -.11 M63.8 57.1l0.74 -.11 M21.5 60.9l0.80 -.11 M91.7 8.1l0.78 -.11 M45.2 26.4l0.66 -.11 M57.3 57.1l0.75 -.11 M27.2 50.6l0.41 -.11 M35.1 46.5l0.67 -.11 M35.3 16.8l0.53 -.11 M19.7 72.0l0.42 -.11 M87.3 34.0l0.88 -.11 M67.6 47.2l0.85 -.11 M0.6 59.8l0.80 -.11 M47.6 7.6l0.70 -.11 M67.0 61.5l0.81 -.11 M93.7 47.7l0.54 -.11 M76.2 46.5l0.61 -.11 M90.1 2.9l0.84 -.11 M10.9 51.4l0.95 -.11 M32.8 23.7l0.79 -.11 M81.1 11.1l0.91 -.11 M16.0 9.2l0.45 -.11 M77.0 70.7l0.42 -.11 M0.8 14.3l0.69 -.11 M10.6 17.6l0.78 -.11 M72.9 60.2l0.78 -.11 M93.3 23.2l0.48 -.11 M41.5 44.2l0.87 -.11 M64.9 51.7l0.56 -.11 M7.8 27.7l0.79 -.11 M68.4 46.4l0.52 -.11 M95.4 89.3l0.93 -.11 M18.5 15.1l0.59 -.11 M17.4 89.9l0.44 -.11 M53.2 35.3l0.87 -.11 M7.2 71.7l0.48 -.11 M41.5 87.3l0.87 -.11 M84.6 33.4l0.89 -.11 M0.1 8.1l0.49 -.11 M28.1 76.2l0.40 -.11 M3.3 59.9l0.48 -.11 M29.0 79.3l0.91 -.11 M92.1 4.2l0.43 -.11 M1.3 76.8l0.56 -.11 M57.9 10.1l0.46 -.11 M14.1 62.6l0.74 -.11 M68.1 42.8l0.38 -.11 M44.9 38.5l0.87 -.11 M3.9 2.2l0.37 -.11 M67.6 72.1l0.79 -.11 M18.7 31.8l0.84 -.11 M69.7 39.9l0.48 -.11 M16.9 36.9l0.41 -.11 M76.7 14.4l0.83 -.11 M70.6 9.1l0.50 -.11 M68.8 32.9l0.60 -.11 M66.0 15.2l0.62 -.11 M51.5 42.0l0.44 -.11 M27.9 74.8l0.83 -.11 M76.7 85.4l0.64 -.11 M30.4 51.9l0.71 -.11 M72.8 61.9l0.37 -.11 M19.1 24.6l0.45 -.11 M71.6 21.5l0.69 -.11 M51.6 5.0l0.43 -.11 M20.7 35.1l0.52 -.11 M85.4 40.0l0.53 -.11 M6.1 33.4l0.37 -.11 M21.2 57.9l0.85 -.11 M23.0 70.4l0.49 -.11 M32.5 61.3l0.88 -.11 M74.7 75.5l0.83 -.11 M57.3 22.9l0.67 -.11 M81.7 32.7l0.81 -.11 M32.2 88.5l0.63 -.11 M78.2 28.3l0.50 -.11 M7.7 74.2l0.66 -.11 M44.9 9.4l0.87 -.11 M51.5 41.3l0.55 -.11 M7.9 29.7l0.91 -.11 M43.2 75.1l0.62 -.11 M6.3 70.2l0.65 -.11 M50.9 59.7l0.70 -.11 M30.7 37.8l0.50 -.11 M18.1 85.9l0.71 -.11 M89.4 90.8l0.54 -.11 M34.4 66.5l0.72 -.11 M67.5 36.2l0.37 -.11 M46.7 76.6l0.57 -.11 M4.7 2.4l0.47 -.11 M61.8 0.3l0.46 -.11 M58.9 42.0l0.92 -.11 M45.0 20.0l0.87 -.11 M73.0 53.5l0.90 -.11 M86.1 57.1l0.74 -.11 M86.8 35.6l0.61 -.11 M9.4 56.2l0.72 -.11 M73.1 66.7l0.67 -.11 M36.2 31.6l0.97 -.11 M40.2 56.3l0.85 -.11 M63.3 76.0l0.86 -.11 M96.5 0.8l0.82 -.11 M91.8 59.6l0.39 -.11 M51.8 38.1l0.74 -.11 M55.4 75.3l0.60 -.11 M35.0 41.1l0.49 -.11 M29.7 15.0l0.83 -.11 M6.9 25.4l0.50 -.11 M2.9 8.1l0.60 -.11 M76.8 76.5l0.68 -.11 M40.6 86.2l0.96 -.11 M41.1 41.4l0.86 -.11 M92.1 2.4l0.91 -.11 M75.9 30.4l0.87 -.11 M19.6 61.8l0.60 -.11 M6.6 90.4l0.66 -.11 M74.4 20.2l0.59 -.11 M72.8 3.8l0.89 -.11 M14.2 28.7l0.93 -.11 M54.3 88.4l0.90 -.11 M65.3 67.3l0.65 -.11 M15.5 75.7l0.83 -.11 M75.4 38.5l0.52 -.11 M70.5 39.3l0.52 -.11 M23.0 71.4l0.59 -.11 M4.8 6.1l0.40 -.11 M41.0 58.6l0.39 -.11 M22.6 62.5l0.49 -.11 M35.2 33.3l0.71 -.11 M22.4 56.4l0.74 -.11 M69.5 51.6l0.42 -.11 M85.3 50.1l0.63 -.11 M40.1 88.5l0.97 -.11 M56.1 13.8l0.88 -.11 M19.6 26.7l0.67 -.11 M60.6 63.0l0.84 -.11 M88.7 10.1l0.71 -.11 M70.4 51.4l0.56 -.11 M4.0 74.5l0.90 -.11 M88.4 90.1l0.95 -.11 M96.0 12.7l0.67 -.11 M93.6 82.1l0.66 -.11 M9.1 86.6l0.84 -.11 M87.3 54.7l0.93 -.11 M3.7 29.5l0.51 -.11 M11.6 58.9l0.78 -.11 M25.0 34.7l0.94 -.11 M28.8 22.7l0.65 -.11 M12.8 8.0l0.75 -.11 M12.4 1.9l0.92 -.11 M18.9 12.0l0.90 -.11 M25.6 81.4l0.78 -.11 M55.2 85.7l0.80 -.11 M60.7 57.5l0.84 -.11 M96.7 51.7l0.83 -.11 M22.6 12.1l0.42 -.11 M47.9 56.5l0.88 -.11 M8.6 36.1l0.74 -.11 M33.3 63.3l0.42 -.11 M12.1 22.4l0.47 -.11 M48.1 42.5l0.90 -.11 M75.5 31.8l0.58 -.11 M11.5 35.9l0.53 -.11 M71.3 40.2l0.37 -.11 M36.1 49.0l0.63 -.11 M59.0 16.7l0.39 -.11 M30.4 78.9l0.35 -.11 M21.0 37.9l0.86 -.11 M46.8 51.2l0.59 -.11 M69.0 82.5l0.88 -.11 M93.1 2.3l0.46 -.11 M59.3 21.7l0.86 -.11 M76.2 29.3l0.65 -.11 M60.0 75.8l0.45 -.11 M12.2 71.6l0.37 -.11 M20.7 81.3l0.52 -.11 M46.1 50.8l0.85 -.11 M75.9 59.9l0.63 -.11 M61.0 43.5l0.84 -.11 M32.6 89.5l0.40 -.11 M93.1 70.8l0.43 -.11 M78.0 74.4l0.62 -.11 M41.6 18.1l0.71 -.11 M29.9 88.4l0.49 -.11 M90.9 67.3l0.40 -.11 M24.0 14.8l0.52 -.11 M85.3 60.4l0.40 -.11 M65.3 80.0l0.87 -.11 M12.2 57.1l0.87 -.11 M30.6 10.9l0.66 -.11 M18.0 10.5l0.49 -.11 M53.5 62.7l0.51 -.11 M67.9 75.0l0.76 -.11 M74.4 14.0l0.46 -.11 M55.0 85.4l0.85 -.11 M33.1 78.4l0.54 -.11 M11.3 89.1l0.63 -.11 M23.9 13.9l0.61 -.11 M74.6 78.4l0.77 -.11 M77.8 0.9l0.85 -.11 M86.2 71.0l0.44 -.11" fill="none" stroke="#4a4a2b" stroke-opacity="0.18" stroke-width=".64" stroke-linecap="round"/><path d="M16.5 72.1l0.59 -.11 M76.8 32.0l0.65 -.11 M13.0 11.0l0.73 -.11 M73.7 73.6l0.91 -.11 M27.9 60.6l0.60 -.11 M10.6 76.3l0.58 -.11 M45.7 49.1l0.92 -.11 M97.0 87.0l0.80 -.11 M9.6 66.4l0.42 -.11 M21.0 2.3l0.77 -.11 M72.9 61.7l0.92 -.11 M37.7 9.6l0.72 -.11 M58.0 86.7l0.82 -.11 M75.6 56.9l0.56 -.11 M21.2 69.0l0.91 -.11 M45.9 85.9l0.96 -.11 M46.7 59.4l0.70 -.11 M85.0 27.6l0.62 -.11 M17.5 41.6l0.56 -.11 M51.8 21.9l0.63 -.11 M84.6 68.6l0.50 -.11 M9.2 18.5l0.60 -.11 M0.4 56.2l0.49 -.11 M37.5 46.6l0.95 -.11 M39.9 88.3l0.51 -.11 M3.4 50.2l0.87 -.11 M87.8 57.4l0.70 -.11 M51.6 32.1l0.41 -.11 M62.9 60.6l0.61 -.11 M55.7 58.6l0.63 -.11 M11.4 17.3l0.56 -.11 M73.2 75.1l0.94 -.11 M63.4 75.5l0.97 -.11 M31.4 69.5l0.48 -.11 M53.0 3.4l0.82 -.11 M25.7 58.7l0.98 -.11 M45.8 29.5l0.51 -.11 M97.0 82.3l0.67 -.11 M76.1 38.6l0.37 -.11 M92.2 68.8l0.51 -.11 M63.0 30.6l0.83 -.11 M72.3 26.5l0.78 -.11 M17.4 53.5l0.42 -.11 M39.6 57.1l0.68 -.11 M69.5 24.2l0.97 -.11 M52.9 17.5l0.42 -.11 M84.4 22.9l0.53 -.11 M73.7 36.8l0.87 -.11 M16.7 37.6l0.36 -.11 M20.9 73.0l0.62 -.11 M38.0 18.9l0.44 -.11 M31.1 32.2l0.69 -.11 M51.5 43.9l0.47 -.11 M72.0 82.7l0.57 -.11 M5.4 87.5l0.35 -.11 M42.0 1.8l0.62 -.11 M76.9 9.4l0.68 -.11 M79.7 78.9l0.43 -.11 M42.5 79.8l0.55 -.11 M29.7 8.7l0.94 -.11 M43.2 49.6l0.81 -.11 M55.5 27.3l0.88 -.11 M19.6 67.6l0.93 -.11 M51.9 13.3l0.50 -.11 M56.2 2.3l0.62 -.11 M71.0 41.8l0.77 -.11 M37.7 55.1l0.88 -.11 M95.0 41.6l0.75 -.11 M71.8 37.0l0.68 -.11 M15.3 89.8l0.66 -.11 M15.8 65.3l0.54 -.11 M35.5 36.0l0.77 -.11 M12.5 50.1l0.84 -.11 M85.3 62.3l0.91 -.11 M69.6 12.1l0.65 -.11 M86.6 17.9l0.88 -.11 M14.6 3.8l0.62 -.11 M71.0 40.7l0.86 -.11 M30.4 90.1l0.81 -.11 M17.7 42.8l0.78 -.11 M82.9 64.4l0.69 -.11 M30.2 65.4l0.49 -.11 M61.0 5.8l0.88 -.11 M43.3 39.5l0.39 -.11 M67.1 54.6l0.56 -.11 M84.1 1.7l0.96 -.11 M25.9 59.5l0.43 -.11 M35.3 70.8l0.85 -.11 M93.4 15.2l0.93 -.11 M62.0 25.0l0.72 -.11 M59.6 24.9l0.84 -.11 M55.9 0.3l0.61 -.11 M17.9 31.5l0.58 -.11 M14.1 32.7l0.87 -.11 M62.7 40.9l0.56 -.11 M9.6 54.2l0.83 -.11 M40.7 20.1l0.52 -.11 M79.0 20.7l0.59 -.11 M10.8 75.0l0.76 -.11 M60.0 27.6l0.87 -.11 M40.3 22.8l0.51 -.11 M28.7 83.8l0.49 -.11 M12.2 63.9l0.54 -.11 M67.1 80.1l0.60 -.11 M55.6 85.7l0.64 -.11 M27.3 58.1l0.45 -.11 M67.6 57.1l0.41 -.11 M79.9 54.5l0.41 -.11 M48.9 9.6l0.96 -.11 M35.3 24.7l0.58 -.11 M83.7 21.5l0.86 -.11 M69.4 68.2l0.38 -.11 M68.6 60.1l0.97 -.11 M17.4 72.6l0.63 -.11 M28.9 43.8l0.80 -.11 M32.9 69.3l0.92 -.11 M27.1 15.7l0.42 -.11 M32.2 31.6l0.76 -.11 M44.9 87.5l0.90 -.11 M49.0 36.0l0.54 -.11 M52.5 15.5l0.95 -.11 M90.3 69.5l0.53 -.11 M88.2 48.2l0.55 -.11 M14.2 61.1l0.97 -.11 M6.1 61.1l0.42 -.11 M86.8 21.8l0.39 -.11 M85.5 40.8l0.89 -.11 M42.3 83.3l0.91 -.11 M9.5 66.1l0.78 -.11 M79.6 50.1l0.88 -.11 M41.2 15.0l0.36 -.11 M0.1 53.2l0.55 -.11 M26.2 36.1l0.44 -.11 M91.2 90.4l0.59 -.11 M62.5 6.0l0.40 -.11 M29.8 38.2l0.46 -.11 M71.5 52.5l0.96 -.11 M68.1 48.4l0.74 -.11 M11.1 46.2l0.43 -.11 M39.3 23.3l0.79 -.11 M75.0 14.4l0.76 -.11 M37.9 49.7l0.79 -.11 M94.5 38.6l0.83 -.11 M10.4 4.6l0.64 -.11 M44.2 67.2l0.40 -.11 M49.2 54.3l0.94 -.11 M65.4 35.9l0.73 -.11 M38.3 86.7l0.47 -.11 M74.2 65.0l0.89 -.11 M0.7 8.2l0.71 -.11 M23.1 8.9l0.50 -.11 M15.9 54.7l0.58 -.11 M61.8 22.2l0.80 -.11 M86.2 7.2l0.63 -.11 M4.1 66.0l0.66 -.11 M84.8 70.4l0.53 -.11 M56.7 55.3l0.51 -.11 M42.6 12.5l0.45 -.11 M47.9 31.5l0.48 -.11 M1.9 71.0l0.67 -.11 M50.9 78.4l0.40 -.11 M57.4 15.6l0.60 -.11 M8.1 48.3l0.69 -.11 M34.9 26.7l0.59 -.11 M19.5 76.9l0.62 -.11 M43.7 72.0l0.51 -.11 M2.7 22.0l0.71 -.11 M85.0 24.2l0.67 -.11 M11.7 19.3l0.96 -.11 M55.3 59.1l0.51 -.11 M20.4 82.6l0.54 -.11 M78.6 80.1l0.77 -.11 M1.4 54.7l0.54 -.11 M2.0 25.7l0.82 -.11 M49.7 79.6l0.76 -.11 M21.2 26.4l0.49 -.11 M67.3 24.3l0.63 -.11 M29.4 88.7l0.41 -.11 M29.8 21.7l0.96 -.11 M5.0 13.0l0.90 -.11 M68.3 34.4l0.37 -.11 M66.7 65.3l0.97 -.11 M78.8 67.2l0.40 -.11 M54.8 13.5l0.92 -.11 M57.6 53.7l0.50 -.11 M22.5 3.1l0.73 -.11 M7.2 77.3l0.63 -.11 M24.5 76.6l0.72 -.11 M47.9 65.5l0.95 -.11 M6.0 19.5l0.47 -.11 M94.8 79.4l0.37 -.11 M34.7 10.6l0.37 -.11 M20.5 11.7l0.46 -.11 M56.7 39.8l0.46 -.11 M82.9 54.9l0.63 -.11 M50.7 28.4l0.61 -.11 M87.2 17.2l0.90 -.11 M21.0 83.9l0.83 -.11 M27.2 88.4l0.60 -.11 M82.8 3.5l0.71 -.11 M12.5 32.8l0.54 -.11 M9.4 30.5l0.93 -.11 M78.1 39.0l0.47 -.11 M80.3 64.2l0.48 -.11 M22.9 69.5l0.47 -.11 M77.8 4.8l0.73 -.11 M65.6 74.8l0.88 -.11 M19.4 86.9l0.46 -.11 M71.6 6.4l0.77 -.11 M52.2 79.3l0.66 -.11 M30.0 9.2l0.96 -.11 M4.9 8.3l0.42 -.11 M41.0 43.1l0.46 -.11 M66.1 27.2l0.56 -.11 M54.1 66.5l0.43 -.11 M23.2 83.5l0.59 -.11 M51.6 29.9l0.58 -.11 M15.0 51.9l0.84 -.11 M16.5 49.7l0.81 -.11 M49.9 80.1l0.74 -.11 M45.7 61.0l0.41 -.11 M13.3 37.0l0.61 -.11 M50.7 43.4l0.79 -.11 M36.2 81.8l0.44 -.11 M89.8 49.1l0.78 -.11 M7.0 69.9l0.71 -.11 M94.4 31.3l0.95 -.11 M23.6 49.0l0.89 -.11 M68.1 80.7l0.50 -.11 M96.1 31.9l0.39 -.11" fill="none" stroke="#fff7df" stroke-opacity="0.6" stroke-width=".64" stroke-linecap="round"/></pattern></defs><rect width="1200" height="530" fill="url(#paper-grain)" opacity=".67" pointer-events="none"/>
           </svg>
         </div>
-        <div class="controls" role="group" aria-label="动画播放控制">
-          <button id="toggle" type="button" class="playback" title="暂停（空格）">
+        <div class="controls" role="group" aria-label="Playback controls">
+          <button id="toggle" type="button" class="playback" title="Pause (Space)">
             <svg class="ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path id="toggle-path" d="M5 4h3v12H5zM12 4h3v12h-3z" style="fill:currentColor;stroke:none"/></svg>
-            <span id="toggle-text">暂停</span>
+            <span id="toggle-text">Pause</span>
           </button>
-          <button id="restart" type="button" class="plain-button" title="从头播放" aria-label="从头播放">
+          <button id="restart" type="button" class="plain-button" title="Restart" aria-label="Restart">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.1 10a8.2 8.2 0 1 1 .8 6.6M4 4.8V10h5.2"/></svg>
           </button>
           <span class="separator" aria-hidden="true"></span>
           <div class="scrub">
             <span class="time" aria-hidden="true"><span id="clock">00:00</span><span class="slash">/</span><span>00:12</span></span>
-            <input id="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="动画进度" aria-valuetext="0 秒，共 12 秒">
+            <input id="seek" type="range" min="0" max="12" step="0.01" value="0" aria-label="Animation position" aria-valuetext="0 of 12 seconds">
           </div>
           <div class="speed-wrap">
-            <button id="rate" type="button" class="speed-trigger" title="播放速度" aria-label="播放速度，1 倍" aria-expanded="false" aria-controls="speeds">
+            <button id="rate" type="button" class="speed-trigger" title="Playback speed" aria-label="Playback speed, 1×" aria-expanded="false" aria-controls="speeds">
               <span id="rate-text">1×</span>
               <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
             </button>
-            <div id="speeds" class="speed-menu" role="group" aria-label="播放速度" hidden>
+            <div id="speeds" class="speed-menu" role="group" aria-label="Playback speed" hidden>
               <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
               <button type="button" data-rate="1" aria-pressed="true">1×</button>
               <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
@@ -480,9 +704,9 @@
         </div>
       </section>
       <div class="below">
-        <span class="format"><svg viewBox="0 0 20 20" class="ico" aria-hidden="true"><path d="M3 11V9a5 5 0 0 1 5-5h6l-2-2m2 2-2 2M17 9v2a5 5 0 0 1-5 5H6l2 2m-2-2 2-2"/></svg>SVG 循环动画 · 使用 GPT-6.2 Astra 制作</span>
-        <span class="keys"><kbd>空格</kbd> 播放 / 暂停</span>
-        <a class="portfolio-return" href="../../index.html#project-pelican-on-wheels">← 返回作品集</a>
+        <span class="format"><svg viewBox="0 0 20 20" class="ico" aria-hidden="true"><path d="M3 11V9a5 5 0 0 1 5-5h6l-2-2m2 2-2 2M17 9v2a5 5 0 0 1-5 5H6l2 2m-2-2 2-2"/></svg><span id="edition">SVG animation · GPT-6.3 Astra</span></span>
+        <span class="keys"><kbd>Space</kbd> Play / pause　<kbd>←</kbd><kbd>→</kbd> Step</span>
+        <a class="portfolio-return" href="../../index.html#project-pelican-on-wheels">← Back to portfolio</a>
       </div>
     </main>
   </div>
@@ -495,7 +719,8 @@
     spokeFront: byId('front-spokes'),
     gear: byId('chainwheel'),
     bird: byId('bird'),
-    scarfTail: byId('scarf-tail')
+    scarfTail: byId('scarf-tail'),
+    eye: byId('eye'), lid: byId('lid'), wing: byId('wing')
   };
 
   function legParts(side) {
@@ -517,8 +742,10 @@
   function positionLeg(parts, angle, hipX, hipY) {
     const pedalX = 235 + 27 * Math.cos(angle);
     const pedalY = 300 + 27 * Math.sin(angle);
-    const ankleX = pedalX - 10;
-    const ankleY = pedalY - 7;
+    // Rotate each foot around its pedal axle before solving the knee.
+    const tilt = .15 * Math.sin(angle - .45);
+    const ankleX = pedalX - 10 * Math.cos(tilt) + 7 * Math.sin(tilt);
+    const ankleY = pedalY - 10 * Math.sin(tilt) - 7 * Math.cos(tilt);
     const dx = ankleX - hipX;
     const dy = ankleY - hipY;
     const distance = Math.hypot(dx, dy);
@@ -544,7 +771,7 @@
       const endY = jointY + (ankleY - jointY) * 0.85 - 1;
       parts.shine.setAttribute('d', 'M' + round(startX) + ' ' + round(startY) + ' L' + round(endX) + ' ' + round(endY));
     }
-    const position = 'translate(' + round(pedalX) + ' ' + round(pedalY) + ')';
+    const position = 'translate(' + round(pedalX) + ' ' + round(pedalY) + ') rotate(' + round(tilt * 180 / Math.PI) + ')';
     parts.foot.setAttribute('transform', position);
     parts.pedal.setAttribute('transform', position);
     const crank = 'M235 300 L' + round(pedalX) + ' ' + round(pedalY);
@@ -552,19 +779,33 @@
     if (parts.crankShine) parts.crankShine.setAttribute('d', crank);
   }
 
-  window.drawRider = function drawRider(phase) {
+  window.drawRider = function drawRider(phase, time) {
     const degrees = phase * 180 / Math.PI;
     const wheelTurn = 'rotate(' + round(degrees * 2) + ')';
     parts.spokeRear.setAttribute('transform', wheelTurn);
     parts.spokeFront.setAttribute('transform', wheelTurn);
     parts.gear.setAttribute('transform', 'rotate(' + round(degrees) + ')');
-    const bob = -0.9 * Math.cos(2 * phase);
+    const bob = -1.35 * Math.cos(2 * phase);
     parts.bird.setAttribute('transform', 'translate(0 ' + round(bob) + ')');
-    parts.scarfTail.setAttribute('transform', 'rotate(' + round(2.4 * Math.sin(phase) + Math.sin(phase * 3)) + ' 235 94)');
+    // The shoulder follows the body while the wingtip stays on the handlebar.
+    const turn = -Math.asin(bob / 155) * 180 / Math.PI;
+    parts.wing.setAttribute('transform', 'rotate(' + round(turn) + ' 190 143)');
+    const breeze = 4 * Math.sin(phase - .32) + 1.6 * Math.sin(2 * phase) + 2 * Math.sin(.375 * phase);
+    parts.scarfTail.setAttribute('transform', 'rotate(' + round(breeze) + ' 235 94)');
+    let close = 0;
+    for (const start of [1.82, 5.63, 6.02, 10.19]) {
+      const t = (time - start) / .165;
+      if (t >= 0 && t <= 1) close = Math.sin(Math.PI * t) ** 2;
+    }
+    if (close || parts.blinking) {
+      parts.eye.setAttribute('transform', 'translate(0 44.4) scale(1 ' + round(1 - close) + ') translate(0 -44.4)');
+      parts.lid.setAttribute('opacity', round(close));
+      parts.blinking = close > 0;
+    }
     positionLeg(near, phase, 197, 194 + bob);
     positionLeg(far, phase + Math.PI, 204, 192 + bob);
   };
-  window.drawRider(0);
+
 })();
 
 
@@ -590,27 +831,57 @@
   let frameId = 0;
   let lastClock = -1;
 
+  const dunes = byId('dunes'), glints = byId('glints'), ripples = byId('ripples');
+  const stars = byId('starlight'), beam = byId('sweep'), lantern = byId('lantern');
+  const gulls = Array.from(byId('coast-gulls').children, node => ({node, base: node.getAttribute('transform')}));
+  const terrain = byId('track-pitch');
+  const τ = Math.PI * 2;
+  const wheelTravel = 16 * τ * (67.2 + 10.8 / 2) * 1.07;
+  terrain.setAttribute('transform', 'scale(' + wheelTravel / (38 * 204) + ' 1)');
+  const transform = (node, value) => node.setAttribute('transform', value);
+  const fixed = v => v.toFixed(2);
+  const shift = (x,y=0) => 'translate(' + fixed(x) + ' ' + fixed(y) + ')';
+
   function draw() {
+    // Evaluate every layer from one clock. The end frame is the exact first pose.
     const cycle = seconds / duration;
-    const angle = 2 * Math.PI * cycle;
-    window.drawRider(angle * 8 + 0.3, seconds);
-    road.setAttribute("transform", `translate(${-(cycle * 204 * 38 % 204)} 0)`);
-    water.setAttribute("transform", `translate(${Math.sin(angle) * 5} 0)`);
-    clouds.setAttribute("transform", `translate(${Math.sin(angle) * 8} ${Math.sin(angle) * 1.3})`);
-    boat.setAttribute("transform", `translate(${Math.sin(angle) * 2} ${Math.sin(angle * 3) * 1.2}) rotate(${Math.sin(angle * 2) * 1.4} 229 323)`);
+    const p = cycle % 1, angle = τ * p;
+    window.drawRider(angle * 8 + .3, p * duration);
+    transform(road, shift(-204 * (p * 38 % 1)));
+    transform(dunes, shift(-3300 * (p * 3 % 1)));
+    transform(water, shift(Math.sin(angle) * 7, Math.sin(angle * 4) * .8));
+    transform(clouds, shift(Math.sin(angle) * 14, Math.sin(angle * 2) * 1.2));
+    transform(boat, shift(Math.sin(angle) * 9, Math.sin(angle * 3) * 2.4) + ' rotate(' + fixed(Math.sin(angle * 2) * 2.3) + ' 229 323)');
+    transform(glints, shift(7 * Math.sin(3 * angle), Math.cos(angle * 4)));
+    transform(ripples, shift(-11 * Math.sin(2 * angle), 1.3 * Math.sin(angle * 5)));
+    glints.setAttribute('opacity',fixed(.68 + .24 * Math.sin(5 * angle)));
+    ripples.setAttribute('opacity',fixed(.55 + .28 * Math.cos(4 * angle)));
+    gulls.forEach(({node,base},i) => {
+      const drift = angle + i * .5;
+      const wing = .58 + .65 * Math.sin((8+i)*angle + i);
+      transform(node, shift(26 * Math.sin(drift), 6 * Math.cos(2*drift)) + base + ' scale(1 ' + fixed(wing) + ')');
+    });
+    const turn = Math.cos(angle * 2 - .3);
+    transform(beam, 'rotate(' + fixed(4 * Math.sin(angle * 2)) + ') scale(' + fixed(turn) + ' 1)');
+    beam.setAttribute('opacity', fixed(Math.abs(turn)));
+    lantern.setAttribute('opacity', fixed(.42 + .58 * Math.max(0, Math.sin(angle * 2 - .3)) ** 8));
+    stars.setAttribute('opacity', fixed(.72 + .24 * Math.cos(3 * angle)));
     if (!dragging) seek.value = seconds.toFixed(2);
     seek.style.setProperty("--progress", `${cycle * 100}%`);
     const whole = Math.floor(seconds);
     if (whole !== lastClock) {
       clock.textContent = "00:" + String(whole).padStart(2, "0");
-      seek.setAttribute("aria-valuetext", `${whole} 秒，共 12 秒`);
+      seek.setAttribute("aria-valuetext", english ? `${whole} of 12 seconds` : `${whole} 秒，共 12 秒`);
       lastClock = whole;
     }
   }
 
   function tick(now) {
     frameId = 0;
-    if (lastTimestamp !== null) seconds = (seconds + ((now - lastTimestamp) / 1000) * rate) % duration;
+    if (lastTimestamp !== null) {
+      const dt = Math.min(.1, Math.max(0, now - lastTimestamp) / 1000);
+      seconds = (seconds + dt * rate) % duration;
+    }
     lastTimestamp = now;
     draw();
     frameId = requestAnimationFrame(tick);
@@ -625,10 +896,8 @@
   function setPlaying(next) {
     playing = next;
     byId("toggle-path").setAttribute("d", next ? "M5 4h3v12H5zM12 4h3v12h-3z" : "M5 3.5v13L16.2 10z");
-    byId("toggle-text").textContent = next ? "暂停" : "播放";
-    toggle.title = (next ? "暂停" : "播放") + "（空格）";
     byId("status").dataset.state = next ? "playing" : "paused";
-    byId("status-text").textContent = next ? "正在播放" : "已暂停";
+    renderPlayback();
     syncClock();
   }
 
@@ -672,7 +941,7 @@
     choice.addEventListener("click", () => {
       rate = Number(choice.dataset.rate);
       byId("rate-text").textContent = choice.textContent;
-      rateButton.setAttribute("aria-label", `播放速度，${rate} 倍`);
+      renderRate();
       for (const item of speeds.children) item.setAttribute("aria-pressed", String(item === choice));
       showSpeeds(false);
       rateButton.focus({ preventScroll: true });
@@ -685,34 +954,108 @@
     if (!speeds.hidden && !rateButton.parentElement.contains(event.target)) showSpeeds(false);
   });
   document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
     if (event.key === "Escape" && !speeds.hidden) {
       showSpeeds(false);
       rateButton.focus();
-    } else if (event.code === "Space" && !event.repeat && !event.target.closest("button, input")) {
+    } else if (event.key === "Escape" && document.body.classList.contains("theater")) {
+      toggleScreen();
+    } else if (speeds.hidden && ["ArrowLeft","ArrowRight"].includes(event.key)) {
+      event.preventDefault();
+      if (playing) setPlaying(false);
+      const forward = event.key === "ArrowRight";
+      const frame = Math.round(seconds * 60) + (forward ? 1 : -1);
+      seconds = ((frame + duration * 60) % (duration * 60)) / 60;
+      draw();
+    } else if (event.code === "Space" && !event.repeat && !event.target.closest("button")) {
       event.preventDefault();
       setPlaying(!playing);
     }
   });
 
-  if (document.fullscreenEnabled) {
-    screenButton.addEventListener("click", async () => {
-      try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else await document.body.requestFullscreen();
-      } catch {
-        screenButton.title = "当前窗口无法切换全屏";
-      }
-    });
-    document.addEventListener("fullscreenchange", () => {
-      const full = Boolean(document.fullscreenElement);
-      byId("screen-text").textContent = full ? "退出全屏" : "全屏观看";
-      byId("screen-path").setAttribute("d", full ? "M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" : "M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5");
-    });
-  } else {
-    screenButton.hidden = true;
+  const root = document.documentElement;
+  const night = byId('night'), language = byId('language');
+  const query = new URLSearchParams(location.search);
+  let english = query.get('lang') !== 'zh';
+  if (!english) {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
   }
-
-  draw();
+  const label = (node, value) => {
+    node.setAttribute('aria-label', value);
+    node.title = value;
+  };
+  function renderPlayback() {
+    const verb = playing ? (english ? 'Pause' : '暂停') : (english ? 'Play' : '播放');
+    byId('toggle-text').textContent = verb;
+    toggle.title = verb + (english ? ' (Space)' : '（空格）');
+    byId('status-text').textContent = playing ? (english ? 'Playing' : '正在播放') : (english ? 'Paused' : '已暂停');
+  }
+  function renderRate() {
+    label(rateButton, english ? 'Playback speed, ' + rate + '×' : '播放速度，' + rate + ' 倍');
+  }
+  function renderNight() {
+    const on = root.classList.contains('night');
+    night.setAttribute('aria-pressed',String(on));
+    label(night, english ? 'Night ride' : '夜骑模式');
+    byId('night-text').textContent = on ? (english ? 'Daylight' : '白天') : (english ? 'Night ride' : '夜骑');
+    document.querySelector('meta[name=theme-color]').content = on ? '#101e28' : '#f8f6ef';
+  }
+  function renderFull() {
+    const full = Boolean(document.fullscreenElement || document.body.classList.contains('theater'));
+    const text = full ? (english ? 'Exit full screen' : '退出全屏') : (english ? 'Full screen' : '全屏观看');
+    label(screenButton, text);
+    byId('screen-text').textContent = text;
+    byId('screen-path').setAttribute('d', full ? 'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5' : 'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5');
+  }
+  async function toggleScreen() {
+    const body = document.body;
+    if (body.classList.contains('theater')) body.classList.remove('theater');
+    else if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+    else if (!document.fullscreenEnabled) body.classList.add('theater');
+    else {
+      try { await body.requestFullscreen(); }
+      catch { body.classList.add('theater'); }
+    }
+    renderFull();
+  }
+  function renderLanguage() {
+    const text = (selector,en,zh) => document.querySelector(selector).textContent = english ? en : zh;
+    root.lang = english ? 'en' : 'zh-CN';
+    document.querySelector('.portfolio-return').href = '../../index.html' + (english ? '' : '?lang=zh') + '#project-pelican-on-wheels';
+    language.lang = english ? 'zh-CN' : 'en';
+    label(language, english ? '切换为中文' : 'Switch to English');
+    text('#language','中文','EN');
+    text('.brand span','Sea Breeze Cinema','海风放映室');
+    text('h1','Pelican on Wheels','鹈鹕骑行');
+    text('#edition','SVG animation · GPT-6.3 Astra','SVG 动画 · GPT-6.3 Astra');
+    text('#art-title','Pelican on Wheels','骑着自行车的鹈鹕');
+    text('#art-desc','A white pelican pedals past a sailboat and a lighthouse on a coastal path.','一只白色鹈鹕交替踩着踏板，骑车经过海湾中的帆船和灯塔。');
+    text('.portfolio-return','← Back to portfolio','← 返回作品集');
+    document.title = english ? 'Pelican on Wheels · Sea Breeze Cinema' : '鹈鹕骑行 · 海风放映室';
+    document.querySelector('.keys').innerHTML = english
+      ? '<kbd>Space</kbd> Play / pause　 <kbd>←</kbd> <kbd>→</kbd> Step'
+      : '<kbd>空格</kbd> 播放或暂停　<kbd>←</kbd><kbd>→</kbd> 逐帧';
+    label(byId('restart'), english ? 'Restart' : '从头播放');
+    document.querySelector('.player').setAttribute('aria-label',english ? 'Pelican on Wheels player' : '鹈鹕骑行播放器');
+    document.querySelector('.controls').setAttribute('aria-label', english ? 'Playback controls' : '动画播放控制');
+    seek.setAttribute('aria-label',english ? 'Animation position' : '动画进度');
+    speeds.setAttribute('aria-label', english ? 'Playback speed' : '播放速度');
+    renderFull();
+    renderRate();
+    renderNight();
+    renderPlayback();
+    lastClock = -1;
+    draw();
+  }
+  language.addEventListener('click', () => { english = !english; renderLanguage(); });
+  night.addEventListener('click', () => { root.classList.toggle('night'); renderNight(); });
+  screenButton.addEventListener('click', toggleScreen);
+  document.addEventListener('fullscreenchange', renderFull);
+  window.addEventListener('pageshow', syncClock);
+  root.classList.toggle('night',query.get('scene') === 'night');
+  renderLanguage();
   setPlaying(playing);
 })();
 

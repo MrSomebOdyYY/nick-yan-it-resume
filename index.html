@@ -11,7 +11,7 @@
   <meta property="og:description" content="Nick Yan is an IT student at KPU in Vancouver, available for co-op from May 2027. Explore his Android app, Windows Server and Linux labs, and other projects.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mrsomebodyyy.github.io/nick-yan-it-resume/">
-  <meta property="og:image" content="https://mrsomebodyyy.github.io/nick-yan-it-resume/assets/share.jpg?v=4dccb47bbd4f">
+  <meta property="og:image" content="https://mrsomebodyyy.github.io/nick-yan-it-resume/assets/share.jpg?v=37c3886b42a7">
   <meta property="og:image:alt" content="Nick Yan’s portfolio with his handwritten signature above a green mountain landscape.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://mrsomebodyyy.github.io/nick-yan-it-resume/">
@@ -73,7 +73,9 @@
   <link rel="stylesheet" href="assets/portfolio.css?v=c0b36adee970">
   <link rel="stylesheet" href="assets/editorial-motion.css?v=b90d8082b492">
   <link rel="stylesheet" href="assets/evidence-viewer.css?v=941343b6160c">
-  <script src="assets/evidence-viewer.js?v=35ffd0b1aa34" defer></script>
+  <script src="assets/evidence-viewer.js?v=76dbded563d9" defer></script>
+  <link rel="stylesheet" href="assets/language.css?v=82be92f42ce3">
+  <script src="assets/language.js?v=7ce244f6faeb" defer></script>
 </head>
 <body>
   <!-- Taste: service portfolio; split hero; existing forest/cream brand; Onest;
@@ -82,6 +84,7 @@
     <div class="wrap nav-wrap">
       <a class="skip-link" href="#main">Skip to content</a>
       <a class="wordmark" href="#home" aria-label="Nick Yan, home"><img class="monogram" src="assets/favicon.svg?v=0b24b67cceda" width="40" height="40" alt=""><span>Nick Yan</span></a>
+      <button class="locale-switch" type="button" lang="zh-CN" aria-label="切换到中文" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg><span>中文</span></button>
       <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" type="button">Menu <span class="menu-lines" aria-hidden="true"></span></button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
@@ -316,19 +319,19 @@
           <details><summary>View project details <span aria-hidden="true">+</span></summary><div class="project-detail"><h4>Setup</h4><p>Connected Ubuntu and Kali virtual machines, used SSH, and configured Apache with a self-signed certificate and local hostname mapping.</p><h4>Verification</h4><p>Saved a configuration diff, checked Apache syntax, tested connectivity and opened the HTTPS page from the client.</p><a class="evidence-link" href="coursework.html#linux-https"><span class="link-text">View HTTPS, configuration &amp; ping evidence</span> <span aria-hidden="true">↗</span></a><p class="detail-context">Local academic lab using a self-signed certificate. Screenshots document the completed exercise.</p></div></details></div>
         </article>
         <article class="project" id="project-pelican-on-wheels" data-tab-label="Pelican on Wheels">
-          <a class="project-visual visual-capture" href="projects/pelican-on-wheels/index.html" aria-label="Open the Pelican on Wheels animation">
-            <img src="projects/pelican-on-wheels/cover.webp" width="1166" height="514" loading="lazy" decoding="async" alt="A white pelican pedals a bicycle along the bay, with a sailboat and lighthouse in the background.">
+          <a class="project-visual visual-capture" href="projects/pelican-on-wheels/index.html?scene=night" aria-label="Open Pelican on Wheels at night">
+            <img src="projects/pelican-on-wheels/cover.webp?v=1dc8a4c97f1d" width="1872" height="828" loading="lazy" decoding="async" alt="A white pelican cycles past a sailboat in the moonlight as a lighthouse beam sweeps the bay.">
           </a>
           <div class="project-copy">
-            <p class="project-meta">Personal project · Made with GPT-6.2 Astra</p>
+            <p class="project-meta">Personal project · GPT-6.3 Astra</p>
             <h3>Pelican on Wheels</h3>
-            <p>A pelican pedals along a coastal road in a 12-second loop. Slow it down or drag the timeline to see how its webbed feet follow the pedals.</p>
-            <a class="evidence-link" href="projects/pelican-on-wheels/index.html"><span class="link-text">Play the animation</span> <span aria-hidden="true">→</span></a>
+            <p>Follow a pelican along the bay in a 12-second loop. Switch from sunshine to moonlight, or step through the ride to see how its webbed feet follow the pedals.</p>
+            <div class="pelican-links"><a class="evidence-link" href="projects/pelican-on-wheels/index.html"><span class="link-text">Day ride</span> <span aria-hidden="true">→</span></a><a class="link" href="projects/pelican-on-wheels/index.html?scene=night">Night ride <span aria-hidden="true">☾</span></a></div>
             <ul class="tags" aria-label="Technologies"><li>SVG</li><li>JavaScript</li></ul>
             <details><summary>View project details <span aria-hidden="true">+</span></summary>
               <div class="project-detail">
                 <h4>How it moves</h4>
-                <p>One JavaScript clock drives the pedals, wheels and passing road. The boat rocks on a slower cycle, giving the background a different rhythm.</p>
+                <p>One JavaScript clock drives the pedals, wheels and passing road. The pelican bobs with each push while its wingtip stays on the handlebar. The boat rocks to a slower rhythm.</p>
               </div>
             </details>
           </div>
@@ -361,7 +364,7 @@
           <details><summary>View project details <span aria-hidden="true">+</span></summary><div class="project-detail"><h4>Task</h4><p>Turn a selected vehicle, trip distance and driving conditions into a fuel estimate and budget comparison.</p><h4>Implementation</h4><p>Four Java classes, object arrays and console input. Passenger count, weather, road conditions, air conditioning and luggage adjust fuel use; traffic lights and stop signs are simulated. PrintWriter exports a text report.</p><h4>Result</h4><p>The original source compiles and produces reports for both sufficient and insufficient budgets. Fuel prices and distance are entered by the user.</p><a class="evidence-link" href="coursework.html#java-driving"><span class="link-text">View the sample trip and implementation notes</span> <span aria-hidden="true">↗</span></a><p class="detail-context">Educational model. Traffic is randomized; input validation remains a possible improvement.</p></div></details></div>
         </article>
         <article class="project" id="project-portfolio" data-tab-label="Website">
-          <a class="project-visual visual-capture" href="assets/images/portfolio-live.png?v=115bc150c631" aria-label="Open the portfolio homepage screenshot at full size"><img src="assets/images/portfolio-screen.webp?v=5ac3952b4a33" alt="Nick Yan’s portfolio homepage with his handwritten signature in the green panel, graduation date, co-op availability and contact button" width="960" height="852" loading="lazy"></a>
+          <a class="project-visual visual-capture" href="assets/images/portfolio-live.png?v=ac641ccd54de" aria-label="Open the portfolio homepage screenshot at full size"><img src="assets/images/portfolio-screen.webp?v=b7126eedb602" alt="Nick Yan’s portfolio homepage with his handwritten signature in the green panel, graduation date, co-op availability and contact button" width="960" height="852" loading="lazy"></a>
           <div class="project-copy"><p class="project-meta">Web development · AI-assisted build</p><h3>This portfolio website</h3><p>I selected the work, wrote the brief and reviewed this AI-assisted portfolio for desktop and mobile.</p>
           <p class="project-result">Keyboard users can switch projects with the arrow keys and open the original lab screenshots. <a href="coursework.html#first-portfolio">See my earlier hand-coded website</a></p>
           <ul class="tags" aria-label="Technologies"><li>HTML &amp; CSS</li><li>JavaScript</li><li>GSAP</li><li>GitHub Pages</li></ul>

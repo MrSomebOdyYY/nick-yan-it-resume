@@ -61,26 +61,27 @@
 
   function showImage(index) {
     current = index;
+    const zh = document.documentElement.lang === 'zh-CN';
     const link = items[index];
     const thumb = link.querySelector('img');
     const figure = link.closest('figure')?.querySelector('figcaption');
     const figureTitle = figure?.querySelector('strong')?.textContent.trim();
     const linkTitle = link.textContent.replace(/[↗↘]/g, '').trim() ||
       link.getAttribute('aria-label')?.replace(/^(Open|View) (the )?/i, '').replace(/ at full size$/i, '');
-    title.textContent = (figureTitle || linkTitle || 'Project screenshot').replace(/\.$/, '');
+    title.textContent = (figureTitle || linkTitle || (zh ? '项目截图' : 'Project screenshot')).replace(/\.$/, '');
     const alt = thumb?.alt || title.textContent;
     image.alt = alt;
     const captionText = figure?.textContent.trim() || '';
     caption.textContent = figureTitle ? captionText.slice(figureTitle.length).trim() : captionText;
     caption.hidden = !caption.textContent;
     original.href = link.href;
-    stage.setAttribute('aria-label', title.textContent + ', image');
+    stage.setAttribute('aria-label', title.textContent + (zh ? '，图片' : ', image'));
     setZoom(false);
     zoom.disabled = true;
     error.hidden = true;
     image.hidden = false;
     image.src = link.href;
-    count.textContent = (index + 1) + ' of ' + items.length;
+    count.textContent = (index + 1) + (zh ? ' / ' : ' of ') + items.length;
     spokenTitle.textContent = ', ' + title.textContent;
   }
 

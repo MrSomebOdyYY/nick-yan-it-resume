@@ -10,7 +10,8 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ("assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
+ASSETS = ("assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
+          "assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
           "assets/evidence-viewer.css", "assets/evidence-viewer.js", "styles.css", "coursework.css", "script.js", "assets/bookmarks.css",
           "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
           "assets/section-motion.js", "assets/portfolio.css", "assets/images/desktop-build.svg",

@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 ASSETS = ("assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
           "assets/evidence-viewer.css", "assets/evidence-viewer.js", "styles.css", "coursework.css", "script.js", "assets/bookmarks.css",
           "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
-          "assets/section-motion.js", "assets/project-strip.css", "assets/project-strip.js",
+          "assets/section-motion.js", "assets/portfolio.css", "assets/images/desktop-build.svg",
+          "assets/evidence/track-speed.png", "assets/evidence/track-g.png",
           "assets/bookmarks.js", "assets/favicon.svg", "assets/NickYan_IT_Resume.pdf",
           "assets/evidence/property-schema.svg", "assets/images/nick-yan-signature.svg", "assets/images/portfolio-live.png", "assets/evidence/packet-tracer-topology-osi.png",
           "assets/evidence/packet-tracer-topology-pdu.png")
@@ -26,7 +27,7 @@ def main():
     versions = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
                 for name in ASSETS}
     asset_names = "|".join(re.escape(name) for name in ASSETS)
-    pattern = rf'''((?:href|src|data-strip-thumb)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
+    pattern = rf'''((?:href|src)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
     share_version = hashlib.sha256((ROOT / "assets/share.jpg").read_bytes()).hexdigest()[:12]
     updates = {}
     for path in ROOT.glob("*.html"):

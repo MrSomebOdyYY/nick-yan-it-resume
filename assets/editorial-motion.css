@@ -23,6 +23,10 @@
 }
 
 .project-copy > details > summary > span {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 24px;
+  margin-inline-end: 9px;
   transform-origin: center;
   transition: transform 240ms var(--editorial-ease);
 }
@@ -33,6 +37,16 @@
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
   text-underline-offset: .22em;
+}
+
+/* Underline just the label on touchscreens. */
+@media (hover: none), (pointer: coarse) {
+  .evidence-link:has(> span[aria-hidden]) { text-decoration: none; }
+  .evidence-link:has(> span[aria-hidden]) > .link-text {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-underline-offset: .28em;
+  }
 }
 
 /* Touch links retain an underline; fine pointers add ink to the same link. */
@@ -79,14 +93,10 @@
     }
   }
 
-  @view-transition {
-    navigation: auto;
-  }
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 190ms;
-    animation-timing-function: ease-out;
+  #evidence-main { animation: evidence-fade 190ms ease-out; }
+  @keyframes evidence-fade {
+    from { opacity: .85; }
+    to { opacity: 1; }
   }
 }
 

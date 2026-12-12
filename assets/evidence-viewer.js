@@ -39,7 +39,7 @@
   const navigation = dialog.querySelector('.evidence-gallery-nav');
   const count = navigation.querySelector('.evidence-count');
   const spokenTitle = navigation.querySelector('.sr-only');
-  const groupSelector = '.lab-mosaic, .proof-grid, .evidence-downloads';
+  const groupSelector = '.lab-mosaic, .proof-grid, .evidence-downloads, .demo-phone';
   let items = [];
   let current = 0;
   let opener = null;

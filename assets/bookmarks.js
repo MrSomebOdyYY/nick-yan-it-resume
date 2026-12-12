@@ -117,10 +117,13 @@
       sheet.append(page);
       return tab;
     });
+    const countLabel = book.closest('section')?.querySelector('.project-count');
     let active = -1;
     function select(index, { animate = false, focus = false, remember = false, click } = {}) {
       if (active !== index) {
         active = index;
+        if (countLabel) countLabel.textContent = [index + 1, pages.length]
+          .map(value => String(value).padStart(2, '0')).join(' / ');
         tabs.forEach((tab, i) => {
           tab.tabIndex = i === index ? 0 : -1;
           tab.setAttribute('aria-selected', String(i === index));

@@ -36,8 +36,7 @@
   gsap.matchMedia().add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', () => {
     const layers = [
       [card.querySelector('.scene-ridges'), 7, 4],
-      [card.querySelector('.scene-star'), -5, -4],
-      [card.querySelector('.art-label-web'), 9, 5]
+      [card.querySelector('.scene-star'), -5, -4]
     ].map(([node, dx, dy]) => ({
       x: gsap.quickTo(node, 'x', { duration: .35, ease: 'power2.out' }),
       y: gsap.quickTo(node, 'y', { duration: .35, ease: 'power2.out' }),

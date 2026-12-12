@@ -47,8 +47,8 @@
     group.animation = timeline;
     active.add(timeline);
     group.trigger.dataset.sectionMotion = 'running';
-    timeline.fromTo(targets, { opacity: .12, y: 20 }, {
-      opacity: 1, y: 0, duration: .68, stagger: .085, ease: 'power3.out'
+    timeline.fromTo(targets, { opacity: .35, y: 12 }, {
+      opacity: 1, y: 0, duration: .5, stagger: .055, ease: 'power3.out'
     }, 0);
   }
   function register(trigger, targets) {
@@ -60,7 +60,7 @@
     // viewport keeps its already-visible text, without a late script hiding it.
     const rect = trigger.getBoundingClientRect();
     if (rect.height && rect.top >= innerHeight) {
-      gsap.set(visibleTargets(group.targets), { opacity: .12, y: 20 });
+      gsap.set(visibleTargets(group.targets), { opacity: .35, y: 12 });
     } else if (rect.height && rect.top < innerHeight && rect.bottom > 0) {
       return finish(group);
     }
@@ -76,7 +76,6 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 
-    // The existing scroll-linked Experience statement owns its .word spans.
     // Bookmark sheets/washes keep their own animation; only inner text enters.
     document.querySelectorAll('.projects .section-heading, .about .section-heading').forEach(heading => {
       register(heading, heading.children);
@@ -84,7 +83,7 @@
     const experienceTitle = document.querySelector('#experience-title');
     if (experienceTitle) register(experienceTitle, [experienceTitle]);
     document.querySelectorAll('.project-copy').forEach(copy => {
-      register(copy, copy.querySelectorAll(':scope > p, :scope > h3, :scope > .tags, :scope > details'));
+      register(copy.closest('.project'), copy.querySelectorAll(':scope > p, :scope > h3, :scope > .tags, :scope > details'));
     });
     document.querySelectorAll('.experience-entry, .skill-row').forEach(entry => register(entry, entry.children));
     const education = document.querySelector('.education');

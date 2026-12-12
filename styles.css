@@ -158,7 +158,6 @@ html:not(.js) .site-header{position:relative;height:auto}html:not(.js) .nav-wrap
       .683594, .7599, .821494, .8704, .908494, .9375, .958994, .9744,
       .984994, .9919, .996094, .9984, .999494, .9999, .999994, 1);
   }
-  .hero-intro-paused :is(.title-line>span,.hero-enter,.hero-visual,.circuit-path){animation-play-state:paused}
 }
 @media print{.hero-intro-enabled :is(.title-line>span,.hero-enter,.hero-visual,.circuit-path){animation:none!important}}
 
@@ -179,7 +178,6 @@ html:not(.js) .site-header{position:relative;height:auto}html:not(.js) .nav-wrap
   @supports (animation-timing-function:linear(0, .4 40%, 1)){
     .identity-signature[data-pen-state="writing"] [data-stroke]{animation-timing-function:var(--pace)}
   }
-  .identity-signature.pen-paused [data-stroke]{animation-play-state:paused}
 }
 @media print, (prefers-reduced-motion:reduce){
   .signature-ink{mask:none}

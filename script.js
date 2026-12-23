@@ -32,10 +32,15 @@
 (() => {
   const film = document.getElementById('demo-film');
   if (!film?.showModal) return;
-  const button = document.querySelector('.demo-play');
   const video = film.querySelector('video');
-  button.hidden = false;
-  button.addEventListener('click', () => film.showModal());
+  let opener;
+  for (const button of document.querySelectorAll('button[aria-controls="demo-film"]')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      opener = button;
+      film.showModal();
+    });
+  }
   film.querySelector('button').addEventListener('click', () => film.close());
   film.addEventListener('click', event => {
     if (event.target !== film) return;
@@ -43,6 +48,10 @@
     if (event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom) film.close();
   });
-  film.addEventListener('close', () => video.pause());
+  film.addEventListener('close', () => {
+    video.pause();
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  });
 })();
 

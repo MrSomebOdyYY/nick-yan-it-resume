@@ -6,7 +6,7 @@ I’m an Information Technology student at KPU in Vancouver. I’m looking for a
 
 | Project | What to look for |
 | --- | --- |
-| [Track Speed for Android](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-track-speed) | A Java app for comparing GPS-timed standing starts. The project includes timing tests, source code and an installable Android APK. |
+| [Track Speed for Android](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-track-speed) | A Java app for comparing GPS-timed standing starts. Switch between English and Chinese to see the matching phone demo. [Download the signed APK](https://github.com/MrSomebOdyYY/track-speed-android/releases/tag/v3.2.0) or [read the timing tests](https://github.com/MrSomebOdyYY/track-speed-android/blob/main/tests/MeasurementTest.java). |
 | [Windows access control](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-windows) | One test account could open a shared folder and was denied access to a restricted folder. |
 | [Apache HTTPS on Ubuntu](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-linux) | A Kali client reached the Apache site using a local hostname and a self-signed certificate. |
 | [Networking](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-networks) | IPv4 subnet calculations and an Ethernet frame inspected in Cisco Packet Tracer. |

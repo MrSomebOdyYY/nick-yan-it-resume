@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Update browser cache keys after editing CSS, JavaScript or the resume PDF.
+"""Update browser cache keys for styles, scripts, résumé and localized media.
 
 Run: python3 refresh-asset-versions.py
 No dependencies; the site itself remains plain static HTML.
@@ -10,7 +10,10 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ("assets/evidence/track-speed.mp4", "assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
+ASSETS = ("assets/images/portfolio-live-en.png", "assets/images/portfolio-screen-en.webp",
+          "assets/evidence/track-speed.mp4", "assets/evidence/track-speed-en.mp4",
+          "assets/evidence/track-speed-en.png", "assets/evidence/track-g-en.png",
+          "assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
           "assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
           "assets/evidence-viewer.css", "assets/evidence-viewer.js", "styles.css", "coursework.css", "script.js", "assets/bookmarks.css",
           "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
@@ -28,7 +31,7 @@ def main():
     versions = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
                 for name in ASSETS}
     asset_names = "|".join(re.escape(name) for name in ASSETS)
-    pattern = rf'''((?:href|src|poster)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
+    pattern = rf'''((?:data-zh-)?(?:href|src|poster)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
     share_version = hashlib.sha256((ROOT / "assets/share.jpg").read_bytes()).hexdigest()[:12]
     updates = {}
     for path in ROOT.glob("*.html"):

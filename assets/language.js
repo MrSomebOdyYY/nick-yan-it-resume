@@ -429,8 +429,10 @@
     "simulated": "模拟数据",
     "I built an offline GPS timer with Codex and tested it on my Huawei Mate 60 Pro+. If GPS readings are more than 2.5 seconds apart, the app stops timing that run and keeps the previous best.": "我用 Codex 开发了这款离线 GPS 计时应用，并在自己的华为 Mate 60 Pro+ 上测试。如果相邻两次 GPS 读数间隔超过 2.5 秒，应用会中止这一段的计时，保留之前的最佳成绩。",
     "Android 8.0+ · APK and permissions": "Android 8.0 及以上 · 安装包与权限",
-    "Track Speed 3.1.1 is a signed release for Android 8.0 or later. The demo works without location access. Live timing requires precise location. G-force readings use the phone’s gravity and linear acceleration sensors.": "Track Speed 3.1.1 是已签名的正式发布包，支持 Android 8.0 及以上版本。模拟示例无需定位，实测计时需要精确定位。G 值来自手机的重力和线性加速度传感器。",
+    "Track Speed 3.2.0 supports English and Chinese on Android 8.0 or later. The demo works without location access. Live timing requires precise location. G-force readings use the phone’s gravity and linear acceleration sensors.": "Track Speed 3.2.0 支持中英文切换，适用于 Android 8.0 及以上版本。模拟示例无需定位，实测计时需要精确定位。G 值来自手机的重力和线性加速度传感器。",
     "Phone demo · 13s": "真机演示 · 13 秒",
+    "13s demo": "13 秒演示",
+    "13s demo of Track Speed": "13 秒演示，Track Speed 真机录屏",
     "Simulated phone demo": "真机录屏，使用模拟数据",
     "Huawei Mate 60 Pro+ · Simulated data": "华为 Mate 60 Pro+ · 模拟示例，非实测",
     "Java source ↗": "Java 源码 ↗",
@@ -471,6 +473,21 @@
   for (const element of document.querySelectorAll('main [alt],main [aria-label],header [aria-label],footer [aria-label],dialog [aria-label],dialog [title],meta[name="description"],meta[property="og:description"],meta[property="og:title"]')) {
     for (const attr of ['aria-label','alt','title','content']) {
       if (element.hasAttribute(attr)) remember(element, element.getAttribute(attr), attr);
+    }
+  }
+  // Each phone capture has a matching localized version. Keep both full-size
+  // links and previews in sync, even when their project tab is hidden.
+  for (const attr of ['href', 'height', 'poster', 'src']) {
+    for (const node of document.querySelectorAll('[data-zh-' + attr + ']')) {
+      const english = node.getAttribute(attr);
+      const chinese = node.getAttribute('data-zh-' + attr);
+      fields.push(useChinese => {
+        const next = useChinese ? chinese : english;
+        if (node.getAttribute(attr) === next) return;
+        node.setAttribute(attr, next);
+        // Changing a <source> does not change the selected video by itself.
+        if (node.matches('video > source')) node.parentElement.load();
+      });
     }
   }
   // Only carry the language into the portfolio itself. The PDF is always English.

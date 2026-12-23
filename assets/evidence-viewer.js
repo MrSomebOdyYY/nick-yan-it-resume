@@ -56,7 +56,7 @@
     const url = new URL(link.href);
     if (url.origin !== localAssets.origin || !url.pathname.startsWith(localAssets.pathname)) return false;
     const path = url.pathname.slice(localAssets.pathname.length);
-    return /^(?:evidence\/|images\/portfolio-live\.)/i.test(path) && /\.(?:png|webp|jpe?g|svg)$/i.test(path);
+    return /^(?:evidence\/|images\/portfolio-live(?:-en)?\.)/i.test(path) && /\.(?:png|webp|jpe?g|svg)$/i.test(path);
   }
 
   function showImage(index) {

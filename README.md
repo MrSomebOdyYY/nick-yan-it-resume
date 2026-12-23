@@ -12,10 +12,14 @@ I’m an Information Technology student at KPU in Vancouver. I’m looking for a
 | [Networking](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-networks) | IPv4 subnet calculations and an Ethernet frame inspected in Cisco Packet Tracer. |
 | [Property database](assets/evidence/database-schema.sql) | Nine SQL tables link buyers, properties, bills and payments. |
 | [Java driving simulation](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-driving) | A console program estimates fuel costs and compares them with a trip budget. |
+| [Pelican on Wheels](https://mrsomebodyyy.github.io/nick-yan-it-resume/projects/pelican-on-wheels/) | An AI-assisted SVG animation with daylight and moonlight modes, playback speed and keyboard controls. |
 | [Portfolio website](index.html) | I supplied the work samples and directed the design. The implementation was AI-assisted. |
+
+[Read the Java source and run the sample trip](examples/java/) or [try the C++ and Python examples](examples/).
 
 ## Edit in VS Code
 
+- `assets/language.js` contains the Chinese translations. Both languages use the same English PDF.
 - `index.html`: introduction, projects, experience, education, skills and contact links.
 - `coursework.html`: selected coursework evidence and download links.
 - `styles.css` and `coursework.css`: layout, colours, fonts and responsive styles.

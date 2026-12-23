@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ("assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
+ASSETS = ("assets/evidence/track-speed.mp4", "assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
           "assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
           "assets/evidence-viewer.css", "assets/evidence-viewer.js", "styles.css", "coursework.css", "script.js", "assets/bookmarks.css",
           "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
@@ -28,7 +28,7 @@ def main():
     versions = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:12]
                 for name in ASSETS}
     asset_names = "|".join(re.escape(name) for name in ASSETS)
-    pattern = rf'''((?:href|src)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
+    pattern = rf'''((?:href|src|poster)=["'])({asset_names})(?:\?[^"']*)?(["'])'''
     share_version = hashlib.sha256((ROOT / "assets/share.jpg").read_bytes()).hexdigest()[:12]
     updates = {}
     for path in ROOT.glob("*.html"):

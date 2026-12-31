@@ -461,7 +461,7 @@
     "Personal project · Web development": "个人项目 · 网站开发",
     "I used GPT-6.3 Astra to refine a 12-second cycling loop for my portfolio. Switch between daylight and moonlight, or step through the frames to see how the pelican’s feet follow the pedals.": "我用 GPT-6.3 Astra 改进了这段 12 秒的循环动画。可以切换白天和夜景，也可以逐帧查看鹈鹕的脚蹼怎么跟着踏板转动。",
     "See wireless networking and IPv6 topics": "查看无线网络与 IPv6 学习内容",
-    "23 Dec 2026": "2026 年 12 月 23 日",
+    "30 Dec 2026": "2026 年 12 月 30 日",
     "simulated": "模拟数据",
     "I built an offline GPS timer with Codex and tested it on my Huawei Mate 60 Pro+. If GPS readings are more than 2.5 seconds apart, the app stops timing that run and keeps the previous best.": "我用 Codex 开发了这款离线 GPS 计时应用，并在自己的华为 Mate 60 Pro+ 上测试。如果相邻两次 GPS 读数间隔超过 2.5 秒，应用会中止这一段的计时，保留之前的最佳成绩。",
     "Android 8.0+ · APK and permissions": "Android 8.0 及以上 · 安装包与权限",

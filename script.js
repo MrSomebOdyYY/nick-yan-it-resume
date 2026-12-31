@@ -55,3 +55,25 @@
   });
 })();
 
+// Switch between recorded lab outcomes. The diagram and the text stay in the
+// document so that the language switch can keep the current selection intact.
+for (const lab of document.querySelectorAll('.lab-comparison')) {
+  const controls = lab.querySelector('.lab-choices');
+  const buttons = Array.from(controls.querySelectorAll('button'));
+  const results = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  const targets = lab.querySelectorAll('[data-lab-target]');
+  const count = lab.querySelector('.lab-number');
+  const label = value => String(value).padStart(2, '0');
+  buttons.forEach((button, selected) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((choice, i) => {
+        choice.setAttribute('aria-pressed', String(selected === i));
+        results[i].hidden = selected !== i;
+        if (targets[i]) targets[i].hidden = selected !== i;
+      });
+      count.textContent = label(selected + 1) + ' / ' + label(buttons.length);
+    });
+  });
+  controls.hidden = count.hidden = lab.querySelector('figcaption').hidden = false;
+}

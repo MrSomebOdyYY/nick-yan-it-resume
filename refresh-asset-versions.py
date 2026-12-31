@@ -16,7 +16,7 @@ ASSETS = ("assets/images/portfolio-live-en.png", "assets/images/portfolio-screen
           "assets/language.js", "assets/language.css", "projects/pelican-on-wheels/cover.webp",
           "assets/images/portfolio-screen.webp", "assets/editorial.css", "assets/editorial-motion.css",
           "assets/evidence-viewer.css", "assets/evidence-viewer.js", "styles.css", "coursework.css", "script.js", "assets/bookmarks.css",
-          "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
+          "assets/lab-comparisons.css", "assets/portfolio-motion.css", "assets/portfolio-motion.js", "assets/section-motion.css",
           "assets/section-motion.js", "assets/portfolio.css", "assets/images/desktop-build.svg",
           "assets/evidence/track-speed.png", "assets/evidence/track-g.png",
           "assets/bookmarks.js", "assets/favicon.svg", "assets/NickYan_IT_Resume.pdf",

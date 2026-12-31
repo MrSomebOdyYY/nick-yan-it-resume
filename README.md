@@ -7,7 +7,8 @@ I’m an Information Technology student at KPU in Vancouver. I’m looking for a
 | Project | What to look for |
 | --- | --- |
 | [Track Speed for Android](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-track-speed) | A Java app for comparing GPS-timed standing starts. Switch between English and Chinese to see the matching phone demo. [Download the signed APK](https://github.com/MrSomebOdyYY/track-speed-android/releases/tag/v3.2.0) or [read the timing tests](https://github.com/MrSomebOdyYY/track-speed-android/blob/main/tests/MeasurementTest.java). |
-| [Windows access control](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-windows) | One test account could open a shared folder and was denied access to a restricted folder. |
+| [Suricata IDS & IPS](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-suricata) | Compare the client response and the logged outcome for a marked request in detection and prevention modes, then check an ordinary page. |
+| [Windows Server and Iron3000 IT](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-windows) | Compare folder access for the same test account in a team lab, review licensing assumptions for 35 proposed PCs, and open screenshots from my separate Active Directory lab. |
 | [Apache HTTPS on Ubuntu](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-linux) | A Kali client reached the Apache site using a local hostname and a self-signed certificate. |
 | [Networking](https://mrsomebodyyy.github.io/nick-yan-it-resume/#project-networks) | IPv4 subnet calculations and an Ethernet frame inspected in Cisco Packet Tracer. |
 | [Property database](assets/evidence/database-schema.sql) | Nine SQL tables link buyers, properties, bills and payments. |
@@ -23,7 +24,8 @@ I’m an Information Technology student at KPU in Vancouver. I’m looking for a
 - `index.html`: introduction, projects, experience, education, skills and contact links.
 - `coursework.html`: selected coursework evidence and download links.
 - `styles.css` and `coursework.css`: layout, colours, fonts and responsive styles.
-- `script.js`: active navigation and the Track Speed display.
+- `script.js`: active navigation, the Track Speed display and the two interactive lab comparisons.
+- `assets/lab-comparisons.css`: Suricata and Windows Server diagrams. Their values come from the team reports and illustrate recorded outcomes, with no live network activity.
 - `assets/portfolio.css`: home and project layouts, including mobile styling.
 - `assets/bookmarks.css` and `assets/bookmarks.js`: bookmark layout and page switching.
 - `assets/favicon.svg`: the signature used in the header and browser tab on both pages.

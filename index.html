@@ -66,16 +66,17 @@
   <link rel="stylesheet" href="assets/section-motion.css?v=163263c7d265">
   <script src="assets/bookmarks.js?v=e98ec596afc9" defer></script>
   <script src="assets/vendor/gsap/gsap.min.js" defer></script>
-  <script src="script.js?v=7f349f417609" defer></script>
+  <script src="script.js?v=1dbba0cd1fad" defer></script>
   <script src="assets/section-motion.js?v=e504da71fe14" defer></script>
   <script src="assets/portfolio-motion.js?v=f0250cb4e801" defer></script>
   <link rel="stylesheet" href="assets/editorial.css?v=c9995e598208">
   <link rel="stylesheet" href="assets/portfolio.css?v=8f937cb173ef">
+  <link rel="stylesheet" href="assets/lab-comparisons.css?v=0de8b4134f32">
   <link rel="stylesheet" href="assets/editorial-motion.css?v=b90d8082b492">
   <link rel="stylesheet" href="assets/evidence-viewer.css?v=941343b6160c">
   <script src="assets/evidence-viewer.js?v=b975a55ba6e0" defer></script>
   <link rel="stylesheet" href="assets/language.css?v=82be92f42ce3">
-  <script src="assets/language.js?v=e2b84215d1c1" defer></script>
+  <script src="assets/language.js?v=9ccf0c55965c" defer></script>
 </head>
 <body>
   <!-- Taste: service portfolio; split hero; existing forest/cream brand; Onest;
@@ -307,16 +308,104 @@
             </details>
           </div>
         </article>
-        <article class="project" id="project-windows" data-tab-label="Windows Server">
-          <div class="project-visual lab-mosaic">
-            <a href="assets/evidence/windows-ad-group-membership.png" aria-label="View group membership screenshot at full size"><img src="assets/evidence/thumbnails/windows-ad-group-membership-1024.webp?v=63f4573bea0a" alt="Original lab screenshot showing three security groups nested in Common Access" width="1024" height="871" loading="lazy"><span>Group membership</span></a>
-            <a href="assets/evidence/windows-ad-ou-structure.png" aria-label="View directory structure screenshot at full size"><img src="assets/evidence/thumbnails/windows-ad-ou-structure-1024.webp?v=2291a4bb27bb" width="1025" height="872" loading="lazy" alt=""><span>Directory structure</span></a>
-            <a href="assets/evidence/windows-share-access-denied.png" aria-label="View access check screenshot at full size"><img src="assets/evidence/thumbnails/windows-share-access-denied-1024.webp?v=dbb13f85f66d" width="1019" height="872" loading="lazy" alt=""><span>Access check</span></a>
+        <article class="project" id="project-suricata" data-tab-label="Suricata">
+          <figure class="lab-comparison">
+            <div class="lab-board">
+              <div class="lab-heading"><span>HTTP request checks</span><span class="lab-number" aria-hidden="true" hidden>02 / 03</span></div>
+              <div class="lab-choices" role="group" aria-label="HTTP request checks" hidden>
+                <button type="button" aria-pressed="false" aria-controls="suricata-result-1">Detection</button>
+                <button type="button" aria-pressed="true" aria-controls="suricata-result-2">Prevention</button>
+                <button type="button" aria-pressed="false" aria-controls="suricata-result-3">Control</button>
+              </div>
+              <div class="lab-route">
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="18" rx="2"/><path d="M11 27h10m-5-4v4M8 11l4 3-4 3m7 0h6"/></svg><span>Kali client</span></div>
+                <span class="lab-connection" aria-hidden="true"></span>
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="m16 3 11 4v8q0 8-11 14Q5 23 5 15V7z"/><path d="M10 16h3l2-5 3 10 2-5h2"/></svg><span>Suricata</span></div>
+                <span class="lab-connection" aria-hidden="true"></span>
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="9" rx="2"/><rect x="4" y="18" width="24" height="9" rx="2"/><path d="M9 9.5h2m-2 13h2M20 9.5h3m-3 13h3"/></svg><span>Apache</span></div>
+              </div>
+              <div class="lab-readings" aria-live="polite" aria-atomic="true">
+                <div class="lab-reading" id="suricata-result-1" hidden>
+                  <div><span>/lab-check</span><strong>HTTP 200 OK</strong></div>
+                  <div><span>Rule outcome</span><strong>Alert</strong></div>
+                </div>
+                <div class="lab-reading" id="suricata-result-2" data-blocked>
+                  <div><span>/lab-check</span><strong>4 s timeout</strong></div>
+                  <div><span>Rule outcome</span><strong>[Drop]</strong></div>
+                </div>
+                <div class="lab-reading" id="suricata-result-3" hidden>
+                  <div><span>/ordinary</span><strong>HTTP 200 OK</strong></div>
+                  <div><span>Rule outcome</span><strong>No match</strong></div>
+                </div>
+              </div>
+            </div>
+            <figcaption hidden>Diagram based on our lab report. Select a test to compare the client response with the rule outcome.</figcaption>
+          </figure>
+          <div class="project-copy">
+            <p class="project-meta">Network security · Two-person lab</p>
+            <h3>Suricata <span class="lab-title-topic">IDS &amp; IPS</span></h3>
+            <p>I compared client responses with Suricata logs on Ubuntu to show when a web request was blocked. I created the slides and explained the rule during our live demo.</p>
+            <p class="project-result">In detection mode (IDS), Suricata logged an alert and the page loaded. In prevention mode (IPS), the same request timed out after four seconds. Suricata logged a drop, and another page on the same server still loaded.</p>
+            <ul class="tags" aria-label="Technologies"><li>Suricata</li><li>IDS / IPS</li><li>Ubuntu</li><li>Apache</li></ul>
+            <details>
+              <summary>How we checked the block <span aria-hidden="true">+</span></summary>
+              <div class="project-detail"><p>A timeout alone could mean the server was down. My teammate sent a request for an ordinary page on the same Apache server. It returned HTTP 200 OK, which helped us show that the rule blocked only the marked request in our test.</p></div>
+            </details>
           </div>
-          <div class="project-copy"><p class="project-meta">Course lab · Windows Server</p><h3>Windows access control</h3><p>I used nested Active Directory groups to manage shared folders in a Windows Server lab.</p>
-          <p class="project-result">A student account opened Student Centre and was denied access to Celebrity Files. <a href="coursework.html#windows-ad">View access checks</a></p>
-          <ul class="tags" aria-label="Technologies"><li>Windows Server</li><li>Active Directory</li><li>Group permissions</li></ul>
-          <details><summary>View project details <span aria-hidden="true">+</span></summary><div class="project-detail"><h4>Task</h4><p>Manage access for different groups of users in a virtual Windows Server 2016 environment.</p><h4>My coursework</h4><p>Created and reorganized organizational units, inspected delegated permissions, and used nested security groups to manage shared-folder access.</p><a class="evidence-link" href="coursework.html#windows-ad"><span class="link-text">View the original lab screenshots</span> <span aria-hidden="true">→</span></a><p class="detail-context">Academic VirtualBox lab with simulated users and a Windows Server client VM.</p></div></details></div>
+        </article>
+        <article class="project" id="project-windows" data-tab-label="Windows Server">
+          <figure class="lab-comparison">
+            <div class="lab-board">
+              <div class="lab-heading"><span>Folder access checks</span><span class="lab-number" aria-hidden="true" hidden>02 / 02</span></div>
+              <div class="lab-choices" role="group" aria-label="Folder access checks" hidden>
+                <button type="button" aria-pressed="false" aria-controls="windows-result-1">Installer Docs</button>
+                <button type="button" aria-pressed="true" aria-controls="windows-result-2">Sales Docs</button>
+              </div>
+              <div class="lab-route">
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M5 28v-2a11 7 0 0 1 22 0v2z"/></svg><span>Installer account</span></div>
+                <span class="lab-connection" aria-hidden="true"></span>
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="9" rx="2"/><rect x="4" y="18" width="24" height="9" rx="2"/><path d="M9 9.5h2m-2 13h2M20 9.5h3m-3 13h3"/></svg><span>Server</span></div>
+                <span class="lab-connection" aria-hidden="true"></span>
+                <div class="lab-node"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 24V7a2 2 0 0 1 2-2h8l4 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0-11h26"/></svg><span data-lab-target hidden>Installer Docs</span><span data-lab-target>Sales Docs</span></div>
+              </div>
+              <div class="lab-readings" aria-live="polite" aria-atomic="true">
+                <div class="lab-reading" id="windows-result-1" hidden>
+                  <div><span>Test account</span><strong>Installer</strong></div>
+                  <div><span>Folder access</span><strong>Allowed</strong></div>
+                </div>
+                <div class="lab-reading" id="windows-result-2" data-blocked>
+                  <div><span>Test account</span><strong>Installer</strong></div>
+                  <div><span>Folder access</span><strong>Denied</strong></div>
+                </div>
+              </div>
+            </div>
+            <figcaption hidden>Diagram based on our team’s test screenshots. Switch folders to see the same account’s access rights.</figcaption>
+          </figure>
+          <div class="project-copy">
+            <p class="project-meta">Windows Server · Team project</p>
+            <h3>Iron3000 IT</h3>
+            <p>For a fictional IT company, I helped plan access to five shared folders using Active Directory groups. I checked hardware and licensing costs for 35 proposed PCs and built the HTML page our team hosted on IIS.</p>
+            <p class="project-result">In our Windows Server lab, the same installer account could open Installer Docs but was denied access to Sales Docs. Our team documented both checks on one client VM.</p>
+            <ul class="tags" aria-label="Technologies"><li>Windows Server</li><li>Active Directory</li><li>IIS</li></ul>
+            <details>
+              <summary>How we budgeted for shared PCs <span aria-hidden="true">+</span></summary>
+              <div class="project-detail"><p>We budgeted one client access license per staff member (25 User CALs) and one per shared classroom computer (10 Device CALs). The proposal covered 35 PCs. We tested the setup in virtual machines.</p></div>
+            </details>
+            <details class="ad-lab">
+              <summary>Windows access control · Individual lab <span aria-hidden="true">+</span></summary>
+              <div class="project-detail">
+                <p>In a separate Windows Server 2016 lab, I organized Active Directory units, checked delegated permissions and nested security groups to control folder access.</p>
+                <p>A student account opened Student Centre and was denied access to Celebrity Files.</p>
+                <div class="project-visual lab-mosaic">
+                  <a href="assets/evidence/windows-ad-group-membership.png" aria-label="View group membership screenshot at full size"><img src="assets/evidence/thumbnails/windows-ad-group-membership-1024.webp?v=63f4573bea0a" alt="Original lab screenshot showing three security groups nested in Common Access" width="1024" height="871" loading="lazy"><span>Group membership</span></a>
+                  <a href="assets/evidence/windows-ad-ou-structure.png" aria-label="View directory structure screenshot at full size"><img src="assets/evidence/thumbnails/windows-ad-ou-structure-1024.webp?v=2291a4bb27bb" width="1025" height="872" loading="lazy" alt=""><span>Directory structure</span></a>
+                  <a href="assets/evidence/windows-share-access-denied.png" aria-label="View access check screenshot at full size"><img src="assets/evidence/thumbnails/windows-share-access-denied-1024.webp?v=dbb13f85f66d" width="1019" height="872" loading="lazy" alt=""><span>Access check</span></a>
+                </div>
+                <a class="evidence-link" href="coursework.html#windows-ad"><span class="link-text">View the original lab screenshots</span> <span aria-hidden="true">→</span></a>
+                <p class="detail-context">Academic VirtualBox lab with simulated users and a Windows Server client VM.</p>
+              </div>
+            </details>
+          </div>
         </article>
         <article class="project" id="project-linux" data-tab-label="Linux">
           <div class="project-visual lab-mosaic">
@@ -406,9 +495,9 @@
       <div class="skills" data-book="Skills"><h3>Skills in context</h3>
         <div class="skill-row" id="skill-web" data-tab-label="Web"><div><h4>Web development</h4><span class="skill-context">HTML/CSS coursework · AI-assisted portfolio</span></div><p><span class="skill-tokens"><span class="skill-chip">HTML</span> <span class="skill-chip">CSS</span> <span class="skill-chip">JavaScript</span></span><a href="coursework.html#first-portfolio">Explore my four-page HTML/CSS project →</a><a href="#project-portfolio">See my role in this portfolio →</a></p></div>
         <div class="skill-row" id="skill-data" data-tab-label="Data"><div><h4>Data</h4><span class="skill-context">Coursework</span></div><p><span class="skill-tokens"><span class="skill-chip">SQL</span> <span class="skill-chip">ER modeling</span> <span class="skill-chip">Table definitions</span></span><a href="#project-databases">See database coursework →</a></p></div>
-        <div class="skill-row" id="skill-networking" data-tab-label="Networking"><div><h4>Networking</h4><span class="skill-context">IPv4 lab work · INFO 1212</span></div><p><span class="skill-tokens"><span class="skill-chip">Cisco Packet Tracer</span> <span class="skill-chip">IPv4 subnetting</span> <span class="skill-chip">Ethernet frames</span></span><span class="skill-note">INFO 2311 coursework covered IPv6, wireless LANs and first-hop redundancy (FHRP).</span><a href="#project-networks">View my IPv4 lab →</a></p></div>
+        <div class="skill-row" id="skill-networking" data-tab-label="Networking"><div><h4>Networking</h4><span class="skill-context">Network labs &amp; security demo</span></div><p><span class="skill-tokens"><span class="skill-chip">Cisco Packet Tracer</span> <span class="skill-chip">IPv4 subnetting</span> <span class="skill-chip">Ethernet frames</span> <span class="skill-chip">Suricata IDS / IPS</span></span><span class="skill-note">INFO 2311 coursework covered IPv6, wireless LANs and first-hop redundancy (FHRP).</span><a href="#project-networks">View my IPv4 lab →</a><a href="#project-suricata">Compare IDS and IPS</a></p></div>
         <div class="skill-row" id="skill-programming" data-tab-label="Programming"><div><h4>Programming</h4><span class="skill-context">Coursework &amp; personal projects</span></div><p><span class="skill-tokens"><span class="skill-chip">Java</span> <span class="skill-chip">C++ fundamentals</span> <span class="skill-chip">Python fundamentals</span></span><span class="skill-note"><strong>C++ · Grade report.</strong> My program averages test scores and looks up a student by ID. With scores of 60 and 70, the lookup returned 65.00 and a C. <a class="example-source" href="https://github.com/MrSomebOdyYY/nick-yan-it-resume/blob/main/examples/grade-report.cpp" target="_blank" rel="noopener noreferrer">C++ source ↗</a></span><span class="skill-note"><strong>Python · Fuel cost.</strong> My introductory script converts a price in cents per litre into a total in dollars. At 169.9¢/L, 20 litres came to $33.98. <a class="example-source" href="https://github.com/MrSomebOdyYY/nick-yan-it-resume/blob/main/examples/fuel-cost.py" target="_blank" rel="noopener noreferrer">Python source ↗</a></span><a href="#project-track-speed">Explore my Android app →</a><a href="#project-driving">View my Java driving simulation →</a></p></div>
-        <div class="skill-row" id="skill-systems" data-tab-label="Systems"><div><h4>Systems</h4><span class="skill-context">Virtual machine labs</span></div><p><span class="skill-tokens"><span class="skill-chip">Windows Server</span> <span class="skill-chip">Active Directory</span> <span class="skill-chip">Ubuntu</span> <span class="skill-chip">Apache</span> <span class="skill-chip">SSH</span></span><a href="#project-windows">View Windows access checks →</a><a href="#project-linux">View the Ubuntu HTTPS test →</a></p></div>
+        <div class="skill-row" id="skill-systems" data-tab-label="Systems"><div><h4>Systems</h4><span class="skill-context">Virtual machine labs</span></div><p><span class="skill-tokens"><span class="skill-chip">Windows Server</span> <span class="skill-chip">Active Directory</span> <span class="skill-chip">IIS</span> <span class="skill-chip">Ubuntu</span> <span class="skill-chip">Apache</span> <span class="skill-chip">SSH</span></span><a href="#project-windows">View Windows access checks →</a><a href="#project-linux">View the Ubuntu HTTPS test →</a></p></div>
         <div class="skill-row" id="skill-design" data-tab-label="Design &amp; tools"><div><h4>Design &amp; tools</h4><span class="skill-context">Work &amp; study</span></div><p><span class="skill-tokens"><span class="skill-chip">Photoshop</span> <span class="skill-chip">Premiere Pro</span> <span class="skill-chip">GitHub</span> <span class="skill-chip">VS Code</span> <span class="skill-chip">Eclipse</span> <span class="skill-chip">Microsoft Office</span></span></p></div>
       </div></div>
     </div></section>
